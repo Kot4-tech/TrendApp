@@ -1,0 +1,24 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Python構文チェック
+        run: python3 -m compileall -q .
+      - name: JSON妥当性チェック
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, sys
+          bad=[]
+          for p in pathlib.Path(".").rglob("*.json"):
+              if ".git" in p.parts: continue
+              try: json.loads(p.read_text(encoding="utf-8"))
+              except Exception as e: bad.append(f"{p}: {e}")
+          if bad: print("\n".join(bad)); sys.exit(1)
+          print("JSON OK")
+          PY

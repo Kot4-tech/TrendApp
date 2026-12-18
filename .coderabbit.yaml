@@ -1,0 +1,22 @@
+language: "ja-JP"
+tone_instructions: "簡潔に。初心者にも分かる言葉で、なぜ問題かと直し方をセットで書く。細かい好みの指摘より、バグ・セキュリティ・データ破壊を優先する。"
+reviews:
+  profile: "chill"
+  high_level_summary: true
+  poem: false
+  review_status: true
+  path_instructions:
+    - path: "**/*.py"
+      instructions: |
+        - APIキー・トークン・パスワードがコードに直接書かれていないか最優先で見る。
+        - 外部APIの失敗時（429・タイムアウト・空レスポンス）に落ちないか。
+        - 初心者が読める書き方か。
+    - path: "**/*.{js,html,css}"
+      instructions: |
+        - innerHTML に外部データやユーザー入力をそのまま入れていないか（XSS）。
+        - fetch の失敗時に画面が真っ白にならないか。
+        - APIキーがフロント側コードに混ざっていないか。
+    - path: "**/*"
+      instructions: |
+        - .env や秘密情報がコミットに混ざっていないか。
+        - 公開リポジトリに出してはいけない固有名詞が混ざっていないか。
