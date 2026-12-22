@@ -1,0 +1,543 @@
+#!/usr/bin/env python3
+"""TrendScope data collector.
+
+AniList is available without a key. eBay, Gemini, and Supabase are enabled
+only when their environment variables are present. Google Trends is opt-in
+because trendspyg's Explore path is rate-limit sensitive.
+"""
+
+from __future__ import annotations
+
+import argparse
+import base64
+import json
+import math
+import os
+import statistics
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import date, datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+PRODUCTS_PATH = ROOT / "data" / "products.json"
+CANDIDATES_PATH = ROOT / "data" / "candidates.json"
+OUTPUT_PATH = ROOT / "data" / "snapshot.json"
+ENV_PATH = ROOT / ".env"
+
+EBAY_MARKETPLACES = {
+    "US": "EBAY_US",
+    "GB": "EBAY_GB",
+    "DE": "EBAY_DE",
+    "FR": "EBAY_FR",
+    "IT": "EBAY_IT",
+    "ES": "EBAY_ES",
+    "CA": "EBAY_CA",
+    "AU": "EBAY_AU",
+    "NL": "EBAY_NL",
+    "PL": "EBAY_PL",
+    "SG": "EBAY_SG",
+    "HK": "EBAY_HK",
+}
+
+
+def load_env() -> None:
+    if not ENV_PATH.exists():
+        return
+    for raw_line in ENV_PATH.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+
+
+def redact_url(url):
+    parts = urllib.parse.urlsplit(url)
+    query = []
+    for key, value in urllib.parse.parse_qsl(parts.query, keep_blank_values=True):
+        if key.lower() in {"api_key", "key", "appid", "applicationid", "client_id", "client_secret", "access_token", "token"}:
+            value = "***"
+        query.append((key, value))
+    return urllib.parse.urlunsplit((parts.scheme, parts.netloc, parts.path, urllib.parse.urlencode(query), ""))
+
+
+def request_json(url, *, method="GET", headers=None, payload=None, form=None, timeout=30):
+    body = None
+    request_headers = {"Accept": "application/json", **(headers or {})}
+    if payload is not None:
+        body = json.dumps(payload).encode("utf-8")
+        request_headers["Content-Type"] = "application/json"
+    elif form is not None:
+        body = urllib.parse.urlencode(form).encode("utf-8")
+        request_headers["Content-Type"] = "application/x-www-form-urlencoded"
+
+    request = urllib.request.Request(url, data=body, headers=request_headers, method=method)
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            text = response.read().decode("utf-8")
+            return json.loads(text) if text else {}
+    except urllib.error.HTTPError as error:
+        detail = error.read().decode("utf-8", errors="replace")[:500]
+        raise RuntimeError(f"HTTP {error.code} from {redact_url(url)}: {detail}") from error
+
+
+def fetch_anilist(product):
+    if not product.get("anilist_id") and not product.get("anilist_search"):
+        return None
+
+    if product.get("anilist_id"):
+        query = """
+        query ($id: Int) {
+          Media(id: $id, type: ANIME) {
+            id title { romaji native english } popularity averageScore episodes status
+            startDate { year month day }
+            nextAiringEpisode { airingAt episode }
+            coverImage { large }
+          }
+        }
+        """
+        variables = {"id": product["anilist_id"]}
+    else:
+        query = """
+        query ($search: String) {
+          Media(search: $search, type: ANIME) {
+            id title { romaji native english } popularity averageScore episodes status
+            startDate { year month day }
+            nextAiringEpisode { airingAt episode }
+            coverImage { large }
+          }
+        }
+        """
+        variables = {"search": product["anilist_search"]}
+
+    result = request_json(
+        "https://graphql.anilist.co",
+        method="POST",
+        payload={"query": query, "variables": variables},
+    )
+    media = (result.get("data") or {}).get("Media")
+    if not media:
+        return None
+    return {
+        "id": media.get("id"),
+        "title": media.get("title"),
+        "popularity": media.get("popularity"),
+        "average_score": media.get("averageScore"),
+        "episodes": media.get("episodes"),
+        "status": media.get("status"),
+        "start_date": media.get("startDate"),
+        "next_airing_episode": media.get("nextAiringEpisode"),
+        "cover_image": (media.get("coverImage") or {}).get("large"),
+    }
+
+
+def fetch_anilist_trending(limit=20):
+    query = """
+    query ($page: Int, $perPage: Int) {
+      Page(page: $page, perPage: $perPage) {
+        media(type: ANIME, sort: TRENDING_DESC) {
+          id title { romaji native english } popularity averageScore trending
+          coverImage { large }
+        }
+      }
+    }
+    """
+    result = request_json(
+        "https://graphql.anilist.co",
+        method="POST",
+        payload={"query": query, "variables": {"page": 1, "perPage": limit}},
+    )
+    media_list = (((result.get("data") or {}).get("Page") or {}).get("media") or [])
+    candidates = []
+    for media in media_list:
+        title = media.get("title") or {}
+        name_en = title.get("english") or title.get("romaji") or ""
+        candidates.append(
+            {
+                "product_id": None,
+                "name_ja": title.get("native") or name_en,
+                "name_en": name_en,
+                "country": None,
+                "source": "AniList Trending",
+                "signal": f"trending {media.get('trending')} / popularity {media.get('popularity')}",
+                "status": "candidate",
+                "anilist_id": media.get("id"),
+            }
+        )
+    return candidates
+
+
+def fetch_google_trends_candidates(countries, limit=20):
+    try:
+        from trendspyg import download_google_trends_rss
+    except ImportError as error:
+        raise RuntimeError("trendspyg is not installed. Run: pip install -r backend/requirements.txt") from error
+
+    candidates = []
+    for country in countries:
+        result = download_google_trends_rss(geo=country["code"], normalize=True)
+        for trend in (result.get("trends") or [])[:limit]:
+            keyword = trend.get("keyword") or ""
+            if not keyword:
+                continue
+            candidates.append(
+                {
+                    "product_id": None,
+                    "name_ja": keyword,
+                    "name_en": keyword,
+                    "country": country["code"],
+                    "source": "Google Trends RSS",
+                    "signal": f"rank {trend.get('rank')} / volume {trend.get('volume_text') or trend.get('volume_min')}",
+                    "status": "candidate",
+                }
+            )
+    return candidates
+
+
+def load_approved_candidates():
+    if not CANDIDATES_PATH.exists():
+        return []
+    data = json.loads(CANDIDATES_PATH.read_text(encoding="utf-8"))
+    return [item for item in data.get("candidates", []) if item.get("status") == "approved"]
+
+
+def ebay_token():
+    client_id = os.getenv("EBAY_CLIENT_ID")
+    client_secret = os.getenv("EBAY_CLIENT_SECRET")
+    if not client_id or not client_secret:
+        return None
+
+    environment = os.getenv("EBAY_ENV", "production").lower()
+    host = "api.sandbox.ebay.com" if environment == "sandbox" else "api.ebay.com"
+    credentials = base64.b64encode(f"{client_id}:{client_secret}".encode()).decode()
+    result = request_json(
+        f"https://{host}/identity/v1/oauth2/token",
+        method="POST",
+        headers={"Authorization": f"Basic {credentials}"},
+        form={
+            "grant_type": "client_credentials",
+            "scope": "https://api.ebay.com/oauth/api_scope",
+        },
+    )
+    return result.get("access_token")
+
+
+def fetch_ebay(token, product, country_code):
+    if not token or country_code not in EBAY_MARKETPLACES:
+        return {"ebay_count": None, "ebay_median_price": None}
+
+    environment = os.getenv("EBAY_ENV", "production").lower()
+    host = "api.sandbox.ebay.com" if environment == "sandbox" else "api.ebay.com"
+    query = urllib.parse.urlencode({"q": product["ebay_keyword"], "limit": "50"})
+    result = request_json(
+        f"https://{host}/buy/browse/v1/item_summary/search?{query}",
+        headers={
+            "Authorization": f"Bearer {token}",
+            "X-EBAY-C-MARKETPLACE-ID": EBAY_MARKETPLACES[country_code],
+        },
+    )
+    prices = []
+    for item in result.get("itemSummaries") or []:
+        value = (item.get("price") or {}).get("value")
+        try:
+            prices.append(float(value))
+        except (TypeError, ValueError):
+            pass
+    return {
+        "ebay_count": result.get("total"),
+        "ebay_median_price": round(statistics.median(prices), 2) if prices else None,
+    }
+
+
+def fetch_trends(products, countries, delay_seconds):
+    """Return {(product_id, country): score} using shared-scale comparisons.
+
+    Products are compared in groups of five. The first product is included in
+    every group as an anchor so later groups can be rescaled to the first one.
+    """
+    try:
+        from trendspyg import download_google_trends_comparison
+    except ImportError as error:
+        raise RuntimeError("trendspyg is not installed. Run: pip install -r backend/requirements.txt") from error
+
+    scores = {}
+    anchor = products[0]
+    groups = [products[:5]]
+    rest = products[5:]
+    while rest:
+        groups.append([anchor, *rest[:4]])
+        rest = rest[4:]
+
+    first_call = True
+    for country in countries:
+        anchor_average = None
+        for group in groups:
+            if not first_call and delay_seconds > 0:
+                print(f"Waiting {delay_seconds}s before the next Trends call...")
+                time.sleep(delay_seconds)
+            first_call = False
+
+            keywords = [product["trends_keyword"] for product in group]
+            print(f"Trends {country['code']}: {', '.join(keywords)}")
+            result = download_google_trends_comparison(
+                keywords,
+                geo=country["code"],
+                timeframe="today 3-m",
+                cache="disk",
+                cookies="disk",
+            )
+            averages = result.get("averages") or {}
+            if anchor_average is None:
+                anchor_average = max(float(averages.get(anchor["trends_keyword"]) or 0), 1.0)
+                scale = 1.0
+            else:
+                group_anchor = max(float(averages.get(anchor["trends_keyword"]) or 0), 1.0)
+                scale = anchor_average / group_anchor
+
+            for product in group:
+                value = averages.get(product["trends_keyword"])
+                if value is not None:
+                    scores[(product["id"], country["code"])] = round(min(100.0, float(value) * scale), 1)
+    return scores
+
+
+def fetch_factor_candidates(products, limit):
+    api_key = os.getenv("GEMINI_API_KEY")
+    model = os.getenv("GEMINI_MODEL")
+    if not api_key or not model:
+        return []
+
+    factors = []
+    for product in products[:limit]:
+        prompt = (
+            f"{product['name_en']} が海外で話題になっている要因候補を1つだけ、"
+            "日本語で簡潔に答えてください。断定せず、確認すべき出典の種類も含めてください。"
+        )
+        result = request_json(
+            f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+            method="POST",
+            headers={"x-goog-api-key": api_key},
+            payload={"contents": [{"parts": [{"text": prompt}]}]},
+        )
+        try:
+            text = result["candidates"][0]["content"]["parts"][0]["text"].strip()
+        except (KeyError, IndexError, TypeError):
+            continue
+        factors.append(
+            {
+                "product_id": product["id"],
+                "country": None,
+                "event_date": date.today().isoformat(),
+                "title": f"{product['name_ja']}の要因候補",
+                "description": text,
+                "source_url": "",
+                "status": "candidate",
+            }
+        )
+    return factors
+
+
+def calculate_score(trends_score, ebay_count):
+    trends_part = (trends_score or 0) * 0.72
+    ebay_part = min(28.0, math.log10((ebay_count or 0) + 1) * 7)
+    return round(trends_part + ebay_part, 1)
+
+
+def upsert_supabase(rows):
+    base_url = os.getenv("SUPABASE_URL", "").rstrip("/")
+    service_key = os.getenv("SUPABASE_SERVICE_ROLE_KEY")
+    table = os.getenv("SUPABASE_SNAPSHOT_TABLE", "daily_snapshots")
+    if not base_url or not service_key:
+        return False
+
+    payload = [
+        {
+            "snapshot_date": row["date"],
+            "product_id": row["product_id"],
+            "country_code": row["country"],
+            "trends_score": row["trends_score"],
+            "ebay_listing_count": row["ebay_count"],
+            "ebay_median_price": row["ebay_median_price"],
+            "score": row["score"],
+            "factor_text": row["factor_text"],
+        }
+        for row in rows
+    ]
+    request_json(
+        f"{base_url}/rest/v1/{table}?on_conflict=snapshot_date,product_id,country_code",
+        method="POST",
+        headers={
+            "apikey": service_key,
+            "Authorization": f"Bearer {service_key}",
+            "Prefer": "resolution=merge-duplicates,return=minimal",
+        },
+        payload=payload,
+    )
+    return True
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Collect TrendScope data")
+    parser.add_argument("--countries", default="US,GB,DE,FR,IT,ES,CA,AU,NL,PL,SG,HK,KR,TW,TH,ID,PH,BR,MX,JP", help="Comma-separated country codes")
+    parser.add_argument("--limit", type=int, default=10, help="Maximum products to collect")
+    parser.add_argument("--discover", action="store_true", help="Discover current trend candidates first")
+    parser.add_argument("--trends", action="store_true", help="Enable Google Trends via trendspyg")
+    parser.add_argument("--trends-delay", type=int, default=65, help="Seconds between Trends calls")
+    parser.add_argument("--factors", action="store_true", help="Enable Gemini factor candidates")
+    parser.add_argument("--supabase", action="store_true", help="Upsert rows to Supabase")
+    parser.add_argument("--output", default=str(OUTPUT_PATH), help="Output JSON path")
+    args = parser.parse_args()
+
+    load_env()
+    master = json.loads(PRODUCTS_PATH.read_text(encoding="utf-8"))
+    selected_codes = [code.strip().upper() for code in args.countries.split(",") if code.strip()]
+    countries = [country for country in master["countries"] if country["code"] in selected_codes]
+    approved_candidates = load_approved_candidates()
+    known_ids = {product["id"] for product in master["products"]}
+    products = master["products"] + [
+        candidate for candidate in approved_candidates if candidate.get("id") not in known_ids
+    ]
+    products = products[: args.limit]
+    today = date.today().isoformat()
+
+    discovered_candidates = []
+    if args.discover:
+        print("Discovering current trend candidates...")
+        try:
+            discovered_candidates.extend(fetch_anilist_trending())
+            print("  AniList Trending: done")
+        except Exception as error:
+            print(f"  AniList Trending skipped: {error}", file=sys.stderr)
+        try:
+            discovered_candidates.extend(fetch_google_trends_candidates(countries))
+            print("  Google Trends RSS: done")
+        except Exception as error:
+            print(f"  Google Trends RSS skipped: {error}", file=sys.stderr)
+
+        try:
+            from sources import (
+                fetch_jikan_top,
+                fetch_kitsu_trending,
+                fetch_mangadex_popular,
+                fetch_rawg_popular,
+                fetch_tmdb_trending,
+                fetch_wikipedia_top,
+            )
+
+            extra_sources = [
+                ("Jikan / MyAnimeList", fetch_jikan_top),
+                ("Kitsu", fetch_kitsu_trending),
+                ("MangaDex", fetch_mangadex_popular),
+                ("TMDB", fetch_tmdb_trending),
+                ("RAWG", fetch_rawg_popular),
+            ]
+            for name, fetcher in extra_sources:
+                try:
+                    values = fetcher()
+                    discovered_candidates.extend(values)
+                    print(f"  {name}: {len(values)} candidates")
+                except Exception as error:
+                    print(f"  {name} skipped: {error}", file=sys.stderr)
+
+            for country in countries:
+                try:
+                    values = fetch_wikipedia_top(country["code"])
+                    discovered_candidates.extend(values)
+                    print(f"  Wikipedia Pageviews {country['code']}: {len(values)} candidates")
+                except Exception as error:
+                    print(f"  Wikipedia Pageviews {country['code']} skipped: {error}", file=sys.stderr)
+        except Exception as error:
+            print(f"  Extra sources skipped: {error}", file=sys.stderr)
+
+    print("Fetching AniList...")
+    anilist = {}
+    for product in products:
+        try:
+            value = fetch_anilist(product)
+            if value:
+                anilist[product["id"]] = value
+                print(f"  AniList OK: {product['id']}")
+        except Exception as error:
+            print(f"  AniList skipped for {product['id']}: {error}", file=sys.stderr)
+
+    token = None
+    try:
+        token = ebay_token()
+        print("eBay: enabled" if token else "eBay: skipped (EBAY_CLIENT_ID / EBAY_CLIENT_SECRET not set)")
+    except Exception as error:
+        print(f"eBay token failed: {error}", file=sys.stderr)
+
+    trends_scores = {}
+    if args.trends:
+        trends_scores = fetch_trends(products, countries, args.trends_delay)
+    else:
+        print("Google Trends: skipped (add --trends to enable)")
+
+    rows = []
+    for country in countries:
+        for product in products:
+            ebay = {"ebay_count": None, "ebay_median_price": None}
+            if token:
+                try:
+                    ebay = fetch_ebay(token, product, country["code"])
+                except Exception as error:
+                    print(f"eBay skipped for {product['id']} {country['code']}: {error}", file=sys.stderr)
+
+            trends_score = trends_scores.get((product["id"], country["code"]))
+            rows.append(
+                {
+                    "product_id": product["id"],
+                    "country": country["code"],
+                    "date": today,
+                    "trends_score": trends_score,
+                    "ebay_count": ebay["ebay_count"],
+                    "ebay_median_price": ebay["ebay_median_price"],
+                    "etsy_count": None,
+                    "rakuten_count": None,
+                    "yahoo_count": None,
+                    "review_growth": None,
+                    "favorite_count": None,
+                    "history": [],
+                    "score": calculate_score(trends_score, ebay["ebay_count"]),
+                    "factor_text": "",
+                }
+            )
+
+    factors = fetch_factor_candidates(products, args.limit) if args.factors else []
+    output = {
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "date": today,
+        "mode": "api",
+        "countries": countries,
+        "products": products,
+        "rows": rows,
+        "candidates": discovered_candidates,
+        "factors": factors,
+        "anilist": anilist,
+    }
+
+    usable_rows = [row for row in rows if row["trends_score"] is not None or row["ebay_count"] is not None]
+    if not usable_rows:
+        print("No usable metrics collected; keeping the previous snapshot.", file=sys.stderr)
+        return
+
+    output_path = Path(args.output)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = output_path.with_suffix(output_path.suffix + ".tmp")
+    tmp_path.write_text(json.dumps(output, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp_path.replace(output_path)
+    print(f"Wrote {len(rows)} rows to {output_path}")
+
+    if args.supabase:
+        if upsert_supabase(rows):
+            print("Supabase upsert: done")
+        else:
+            print("Supabase upsert: skipped (SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY not set)")
+
+
+if __name__ == "__main__":
+    main()

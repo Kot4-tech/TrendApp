@@ -1,0 +1,1095 @@
+{
+  "generated_at": "2026-12-22T01:15:00+09:00",
+  "date": "2026-12-22",
+  "mode": "sample",
+  "countries": [
+    {
+      "code": "US",
+      "name_en": "United States",
+      "name_ja": "アメリカ"
+    },
+    {
+      "code": "GB",
+      "name_en": "United Kingdom",
+      "name_ja": "イギリス"
+    },
+    {
+      "code": "DE",
+      "name_en": "Germany",
+      "name_ja": "ドイツ"
+    },
+    {
+      "code": "KR",
+      "name_en": "South Korea",
+      "name_ja": "韓国"
+    },
+    {
+      "code": "JP",
+      "name_en": "Japan",
+      "name_ja": "日本（基準）"
+    }
+  ],
+  "products": [
+    {
+      "anilist_id": 140842,
+      "anilist_search": "Chiikawa",
+      "ebay_keyword": "chiikawa plush japan",
+      "id": "chiikawa",
+      "name_en": "Chiikawa",
+      "name_ja": "ちいかわ",
+      "tags": [
+        "キャラクター",
+        "ぬいぐるみ",
+        "アニメ"
+      ],
+      "trends_keyword": "chiikawa"
+    },
+    {
+      "anilist_id": null,
+      "anilist_search": null,
+      "ebay_keyword": "mofusand plush japan",
+      "id": "mofusand",
+      "name_en": "mofusand",
+      "name_ja": "mofusand",
+      "tags": [
+        "キャラクター",
+        "猫",
+        "雑貨"
+      ],
+      "trends_keyword": "mofusand"
+    },
+    {
+      "anilist_id": null,
+      "anilist_search": null,
+      "ebay_keyword": "monchhichi plush japan",
+      "id": "monchhichi",
+      "name_en": "Monchhichi",
+      "name_ja": "モンチッチ",
+      "tags": [
+        "キャラクター",
+        "ぬいぐるみ",
+        "レトロ"
+      ],
+      "trends_keyword": "monchhichi"
+    },
+    {
+      "anilist_id": null,
+      "anilist_search": null,
+      "ebay_keyword": "sonny angel hippers japan",
+      "id": "sonny-angel",
+      "name_en": "Sonny Angel",
+      "name_ja": "Sonny Angel",
+      "tags": [
+        "フィギュア",
+        "ブラインドボックス",
+        "雑貨"
+      ],
+      "trends_keyword": "sonny angel hippers"
+    },
+    {
+      "anilist_id": null,
+      "anilist_search": null,
+      "ebay_keyword": "tamagotchi japan limited",
+      "id": "tamagotchi",
+      "name_en": "Tamagotchi",
+      "name_ja": "たまごっち",
+      "tags": [
+        "玩具",
+        "電子ペット",
+        "レトロ"
+      ],
+      "trends_keyword": "tamagotchi"
+    },
+    {
+      "anilist_id": null,
+      "anilist_search": "Crayon Shin-chan",
+      "ebay_keyword": "crayon shin chan plush japan",
+      "id": "crayon-shinchan",
+      "name_en": "Crayon Shin-chan",
+      "name_ja": "クレヨンしんちゃん",
+      "tags": [
+        "アニメ",
+        "キャラクター",
+        "雑貨"
+      ],
+      "trends_keyword": "crayon shin chan"
+    },
+    {
+      "anilist_id": null,
+      "anilist_search": null,
+      "ebay_keyword": "pompompurin plush japan",
+      "id": "pompompurin",
+      "name_en": "Pompompurin",
+      "name_ja": "ポムポムプリン",
+      "tags": [
+        "サンリオ",
+        "キャラクター",
+        "ぬいぐるみ"
+      ],
+      "trends_keyword": "pompompurin"
+    },
+    {
+      "anilist_id": null,
+      "anilist_search": null,
+      "ebay_keyword": "hello kitty japan limited plush",
+      "id": "hello-kitty",
+      "name_en": "Hello Kitty",
+      "name_ja": "ハローキティ",
+      "tags": [
+        "サンリオ",
+        "キャラクター",
+        "日本限定"
+      ],
+      "trends_keyword": "hello kitty japan limited"
+    },
+    {
+      "anilist_id": null,
+      "anilist_search": "Mobile Suit Gundam",
+      "ebay_keyword": "gunpla limited japan model kit",
+      "id": "gunpla",
+      "name_en": "Gunpla",
+      "name_ja": "ガンプラ",
+      "tags": [
+        "ホビー",
+        "プラモデル",
+        "アニメ"
+      ],
+      "trends_keyword": "gunpla"
+    },
+    {
+      "anilist_id": null,
+      "anilist_search": "Pokemon",
+      "ebay_keyword": "japanese pokemon cards booster box",
+      "id": "pokemon-cards",
+      "name_en": "Pokemon Cards",
+      "name_ja": "ポケモンカード",
+      "tags": [
+        "トレーディングカード",
+        "コレクション",
+        "ゲーム"
+      ],
+      "trends_keyword": "japanese pokemon cards"
+    }
+  ],
+  "rows": [
+    {
+      "product_id": "chiikawa",
+      "country": "US",
+      "date": "2026-12-22",
+      "trends_score": 85,
+      "ebay_count": 1555,
+      "ebay_median_price": 60.38,
+      "score": 78.5,
+      "factor_text": ""
+    },
+    {
+      "product_id": "mofusand",
+      "country": "US",
+      "date": "2026-12-22",
+      "trends_score": 63,
+      "ebay_count": 1919,
+      "ebay_median_price": 56.21,
+      "score": 66.7,
+      "factor_text": ""
+    },
+    {
+      "product_id": "monchhichi",
+      "country": "US",
+      "date": "2026-12-22",
+      "trends_score": 45,
+      "ebay_count": 857,
+      "ebay_median_price": 28.86,
+      "score": 41.9,
+      "factor_text": ""
+    },
+    {
+      "product_id": "sonny-angel",
+      "country": "US",
+      "date": "2026-12-22",
+      "trends_score": 68,
+      "ebay_count": 2270,
+      "ebay_median_price": 43.33,
+      "score": 74.2,
+      "factor_text": ""
+    },
+    {
+      "product_id": "tamagotchi",
+      "country": "US",
+      "date": "2026-12-22",
+      "trends_score": 49,
+      "ebay_count": 636,
+      "ebay_median_price": 24.8,
+      "score": 42.3,
+      "factor_text": ""
+    },
+    {
+      "product_id": "crayon-shinchan",
+      "country": "US",
+      "date": "2026-12-22",
+      "trends_score": 67,
+      "ebay_count": 2025,
+      "ebay_median_price": 71.79,
+      "score": 70.7,
+      "factor_text": ""
+    },
+    {
+      "product_id": "pompompurin",
+      "country": "US",
+      "date": "2026-12-22",
+      "trends_score": 93,
+      "ebay_count": 4220,
+      "ebay_median_price": 66.54,
+      "score": 95.0,
+      "factor_text": ""
+    },
+    {
+      "product_id": "hello-kitty",
+      "country": "US",
+      "date": "2026-12-22",
+      "trends_score": 84,
+      "ebay_count": 3489,
+      "ebay_median_price": 31.56,
+      "score": 88.5,
+      "factor_text": ""
+    },
+    {
+      "product_id": "gunpla",
+      "country": "US",
+      "date": "2026-12-22",
+      "trends_score": 45,
+      "ebay_count": 419,
+      "ebay_median_price": 14.18,
+      "score": 37.1,
+      "factor_text": ""
+    },
+    {
+      "product_id": "pokemon-cards",
+      "country": "US",
+      "date": "2026-12-22",
+      "trends_score": 71,
+      "ebay_count": 973,
+      "ebay_median_price": 83.0,
+      "score": 61.9,
+      "factor_text": ""
+    },
+    {
+      "product_id": "chiikawa",
+      "country": "GB",
+      "date": "2026-12-22",
+      "trends_score": 68,
+      "ebay_count": 1803,
+      "ebay_median_price": 65.47,
+      "score": 69.0,
+      "factor_text": ""
+    },
+    {
+      "product_id": "mofusand",
+      "country": "GB",
+      "date": "2026-12-22",
+      "trends_score": 77,
+      "ebay_count": 3221,
+      "ebay_median_price": 46.36,
+      "score": 83.4,
+      "factor_text": ""
+    },
+    {
+      "product_id": "monchhichi",
+      "country": "GB",
+      "date": "2026-12-22",
+      "trends_score": 49,
+      "ebay_count": 771,
+      "ebay_median_price": 76.97,
+      "score": 43.8,
+      "factor_text": ""
+    },
+    {
+      "product_id": "sonny-angel",
+      "country": "GB",
+      "date": "2026-12-22",
+      "trends_score": 89,
+      "ebay_count": 3088,
+      "ebay_median_price": 15.19,
+      "score": 92.1,
+      "factor_text": ""
+    },
+    {
+      "product_id": "tamagotchi",
+      "country": "GB",
+      "date": "2026-12-22",
+      "trends_score": 45,
+      "ebay_count": 488,
+      "ebay_median_price": 15.56,
+      "score": 37.8,
+      "factor_text": ""
+    },
+    {
+      "product_id": "crayon-shinchan",
+      "country": "GB",
+      "date": "2026-12-22",
+      "trends_score": 92,
+      "ebay_count": 3100,
+      "ebay_median_price": 33.94,
+      "score": 94.2,
+      "factor_text": ""
+    },
+    {
+      "product_id": "pompompurin",
+      "country": "GB",
+      "date": "2026-12-22",
+      "trends_score": 96,
+      "ebay_count": 3278,
+      "ebay_median_price": 78.46,
+      "score": 97.1,
+      "factor_text": ""
+    },
+    {
+      "product_id": "hello-kitty",
+      "country": "GB",
+      "date": "2026-12-22",
+      "trends_score": 93,
+      "ebay_count": 1891,
+      "ebay_median_price": 18.55,
+      "score": 88.0,
+      "factor_text": ""
+    },
+    {
+      "product_id": "gunpla",
+      "country": "GB",
+      "date": "2026-12-22",
+      "trends_score": 71,
+      "ebay_count": 2275,
+      "ebay_median_price": 13.69,
+      "score": 76.4,
+      "factor_text": ""
+    },
+    {
+      "product_id": "pokemon-cards",
+      "country": "GB",
+      "date": "2026-12-22",
+      "trends_score": 71,
+      "ebay_count": 1746,
+      "ebay_median_price": 40.99,
+      "score": 70.5,
+      "factor_text": ""
+    },
+    {
+      "product_id": "chiikawa",
+      "country": "DE",
+      "date": "2026-12-22",
+      "trends_score": 70,
+      "ebay_count": 1000,
+      "ebay_median_price": 55.57,
+      "score": 61.5,
+      "factor_text": ""
+    },
+    {
+      "product_id": "mofusand",
+      "country": "DE",
+      "date": "2026-12-22",
+      "trends_score": 66,
+      "ebay_count": 934,
+      "ebay_median_price": 60.02,
+      "score": 57.9,
+      "factor_text": ""
+    },
+    {
+      "product_id": "monchhichi",
+      "country": "DE",
+      "date": "2026-12-22",
+      "trends_score": 62,
+      "ebay_count": 819,
+      "ebay_median_price": 25.59,
+      "score": 53.7,
+      "factor_text": ""
+    },
+    {
+      "product_id": "sonny-angel",
+      "country": "DE",
+      "date": "2026-12-22",
+      "trends_score": 76,
+      "ebay_count": 3080,
+      "ebay_median_price": 12.61,
+      "score": 82.7,
+      "factor_text": ""
+    },
+    {
+      "product_id": "tamagotchi",
+      "country": "DE",
+      "date": "2026-12-22",
+      "trends_score": 63,
+      "ebay_count": 915,
+      "ebay_median_price": 59.16,
+      "score": 55.5,
+      "factor_text": ""
+    },
+    {
+      "product_id": "crayon-shinchan",
+      "country": "DE",
+      "date": "2026-12-22",
+      "trends_score": 92,
+      "ebay_count": 2092,
+      "ebay_median_price": 21.81,
+      "score": 89.5,
+      "factor_text": ""
+    },
+    {
+      "product_id": "pompompurin",
+      "country": "DE",
+      "date": "2026-12-22",
+      "trends_score": 76,
+      "ebay_count": 1878,
+      "ebay_median_price": 36.45,
+      "score": 75.6,
+      "factor_text": ""
+    },
+    {
+      "product_id": "hello-kitty",
+      "country": "DE",
+      "date": "2026-12-22",
+      "trends_score": 79,
+      "ebay_count": 2711,
+      "ebay_median_price": 67.62,
+      "score": 84.9,
+      "factor_text": ""
+    },
+    {
+      "product_id": "gunpla",
+      "country": "DE",
+      "date": "2026-12-22",
+      "trends_score": 69,
+      "ebay_count": 2442,
+      "ebay_median_price": 61.83,
+      "score": 76.8,
+      "factor_text": ""
+    },
+    {
+      "product_id": "pokemon-cards",
+      "country": "DE",
+      "date": "2026-12-22",
+      "trends_score": 100,
+      "ebay_count": 3169,
+      "ebay_median_price": 69.45,
+      "score": 100.0,
+      "factor_text": ""
+    },
+    {
+      "product_id": "chiikawa",
+      "country": "KR",
+      "date": "2026-12-22",
+      "trends_score": 78,
+      "ebay_count": 2254,
+      "ebay_median_price": 31.33,
+      "score": 81.2,
+      "factor_text": ""
+    },
+    {
+      "product_id": "mofusand",
+      "country": "KR",
+      "date": "2026-12-22",
+      "trends_score": 46,
+      "ebay_count": 717,
+      "ebay_median_price": 71.59,
+      "score": 41.1,
+      "factor_text": ""
+    },
+    {
+      "product_id": "monchhichi",
+      "country": "KR",
+      "date": "2026-12-22",
+      "trends_score": 61,
+      "ebay_count": 2039,
+      "ebay_median_price": 37.76,
+      "score": 66.6,
+      "factor_text": ""
+    },
+    {
+      "product_id": "sonny-angel",
+      "country": "KR",
+      "date": "2026-12-22",
+      "trends_score": 80,
+      "ebay_count": 3002,
+      "ebay_median_price": 18.12,
+      "score": 85.6,
+      "factor_text": ""
+    },
+    {
+      "product_id": "tamagotchi",
+      "country": "KR",
+      "date": "2026-12-22",
+      "trends_score": 63,
+      "ebay_count": 819,
+      "ebay_median_price": 65.39,
+      "score": 54.5,
+      "factor_text": ""
+    },
+    {
+      "product_id": "crayon-shinchan",
+      "country": "KR",
+      "date": "2026-12-22",
+      "trends_score": 63,
+      "ebay_count": 819,
+      "ebay_median_price": 78.06,
+      "score": 54.5,
+      "factor_text": ""
+    },
+    {
+      "product_id": "pompompurin",
+      "country": "KR",
+      "date": "2026-12-22",
+      "trends_score": 99,
+      "ebay_count": 2318,
+      "ebay_median_price": 51.82,
+      "score": 97.0,
+      "factor_text": ""
+    },
+    {
+      "product_id": "hello-kitty",
+      "country": "KR",
+      "date": "2026-12-22",
+      "trends_score": 79,
+      "ebay_count": 1556,
+      "ebay_median_price": 36.18,
+      "score": 74.2,
+      "factor_text": ""
+    },
+    {
+      "product_id": "gunpla",
+      "country": "KR",
+      "date": "2026-12-22",
+      "trends_score": 52,
+      "ebay_count": 1026,
+      "ebay_median_price": 54.0,
+      "score": 48.8,
+      "factor_text": ""
+    },
+    {
+      "product_id": "pokemon-cards",
+      "country": "KR",
+      "date": "2026-12-22",
+      "trends_score": 94,
+      "ebay_count": 3880,
+      "ebay_median_price": 53.32,
+      "score": 95.7,
+      "factor_text": ""
+    },
+    {
+      "product_id": "chiikawa",
+      "country": "JP",
+      "date": "2026-12-22",
+      "trends_score": 100,
+      "ebay_count": 4218,
+      "ebay_median_price": 30.76,
+      "score": 100.0,
+      "factor_text": ""
+    },
+    {
+      "product_id": "mofusand",
+      "country": "JP",
+      "date": "2026-12-22",
+      "trends_score": 67,
+      "ebay_count": 952,
+      "ebay_median_price": 41.91,
+      "score": 58.8,
+      "factor_text": ""
+    },
+    {
+      "product_id": "monchhichi",
+      "country": "JP",
+      "date": "2026-12-22",
+      "trends_score": 47,
+      "ebay_count": 983,
+      "ebay_median_price": 64.84,
+      "score": 44.8,
+      "factor_text": ""
+    },
+    {
+      "product_id": "sonny-angel",
+      "country": "JP",
+      "date": "2026-12-22",
+      "trends_score": 79,
+      "ebay_count": 1235,
+      "ebay_median_price": 25.51,
+      "score": 70.6,
+      "factor_text": ""
+    },
+    {
+      "product_id": "tamagotchi",
+      "country": "JP",
+      "date": "2026-12-22",
+      "trends_score": 82,
+      "ebay_count": 1703,
+      "ebay_median_price": 12.18,
+      "score": 78.0,
+      "factor_text": ""
+    },
+    {
+      "product_id": "crayon-shinchan",
+      "country": "JP",
+      "date": "2026-12-22",
+      "trends_score": 72,
+      "ebay_count": 1986,
+      "ebay_median_price": 69.06,
+      "score": 73.9,
+      "factor_text": ""
+    },
+    {
+      "product_id": "pompompurin",
+      "country": "JP",
+      "date": "2026-12-22",
+      "trends_score": 100,
+      "ebay_count": 3621,
+      "ebay_median_price": 53.52,
+      "score": 100.0,
+      "factor_text": ""
+    },
+    {
+      "product_id": "hello-kitty",
+      "country": "JP",
+      "date": "2026-12-22",
+      "trends_score": 79,
+      "ebay_count": 3208,
+      "ebay_median_price": 23.49,
+      "score": 84.9,
+      "factor_text": ""
+    },
+    {
+      "product_id": "gunpla",
+      "country": "JP",
+      "date": "2026-12-22",
+      "trends_score": 63,
+      "ebay_count": 1323,
+      "ebay_median_price": 67.34,
+      "score": 60.1,
+      "factor_text": ""
+    },
+    {
+      "product_id": "pokemon-cards",
+      "country": "JP",
+      "date": "2026-12-22",
+      "trends_score": 100,
+      "ebay_count": 1834,
+      "ebay_median_price": 67.67,
+      "score": 92.4,
+      "factor_text": ""
+    }
+  ],
+  "factors": [
+    {
+      "product_id": "chiikawa",
+      "country": null,
+      "event_date": "2026-12",
+      "title": "ちいかわの要因候補",
+      "description": "映画・放送・店舗展開・SNS発火のどれが効いたか、出典を確認して承認する想定のサンプルです。",
+      "source_url": "",
+      "status": "candidate"
+    },
+    {
+      "product_id": "mofusand",
+      "country": null,
+      "event_date": "2026-12",
+      "title": "mofusandの要因候補",
+      "description": "映画・放送・店舗展開・SNS発火のどれが効いたか、出典を確認して承認する想定のサンプルです。",
+      "source_url": "",
+      "status": "candidate"
+    },
+    {
+      "product_id": "monchhichi",
+      "country": null,
+      "event_date": "2026-12",
+      "title": "モンチッチの要因候補",
+      "description": "映画・放送・店舗展開・SNS発火のどれが効いたか、出典を確認して承認する想定のサンプルです。",
+      "source_url": "",
+      "status": "candidate"
+    },
+    {
+      "product_id": "sonny-angel",
+      "country": null,
+      "event_date": "2026-12",
+      "title": "Sonny Angelの要因候補",
+      "description": "映画・放送・店舗展開・SNS発火のどれが効いたか、出典を確認して承認する想定のサンプルです。",
+      "source_url": "",
+      "status": "candidate"
+    },
+    {
+      "product_id": "tamagotchi",
+      "country": null,
+      "event_date": "2026-12",
+      "title": "たまごっちの要因候補",
+      "description": "映画・放送・店舗展開・SNS発火のどれが効いたか、出典を確認して承認する想定のサンプルです。",
+      "source_url": "",
+      "status": "candidate"
+    },
+    {
+      "product_id": "crayon-shinchan",
+      "country": null,
+      "event_date": "2026-12",
+      "title": "クレヨンしんちゃんの要因候補",
+      "description": "映画・放送・店舗展開・SNS発火のどれが効いたか、出典を確認して承認する想定のサンプルです。",
+      "source_url": "",
+      "status": "candidate"
+    }
+  ],
+  "anilist": {},
+  "candidates": [
+    {
+      "product_id": "pompompurin",
+      "name_ja": "ポムポムプリン",
+      "name_en": "Pompompurin",
+      "country": "US",
+      "source": "Google Trends",
+      "signal": "総合スコア 95.0 / 検索関心 93",
+      "status": "candidate"
+    },
+    {
+      "product_id": "hello-kitty",
+      "name_ja": "ハローキティ",
+      "name_en": "Hello Kitty",
+      "country": "US",
+      "source": "AniList Trending",
+      "signal": "総合スコア 88.5 / 検索関心 84",
+      "status": "candidate"
+    },
+    {
+      "product_id": "chiikawa",
+      "name_ja": "ちいかわ",
+      "name_en": "Chiikawa",
+      "country": "US",
+      "source": "Gemini候補",
+      "signal": "総合スコア 78.5 / 検索関心 85",
+      "status": "candidate"
+    },
+    {
+      "product_id": "sonny-angel",
+      "name_ja": "Sonny Angel",
+      "name_en": "Sonny Angel",
+      "country": "US",
+      "source": "eBay検索",
+      "signal": "総合スコア 74.2 / 検索関心 68",
+      "status": "candidate"
+    },
+    {
+      "product_id": "crayon-shinchan",
+      "name_ja": "クレヨンしんちゃん",
+      "name_en": "Crayon Shin-chan",
+      "country": "US",
+      "source": "Google Trends",
+      "signal": "総合スコア 70.7 / 検索関心 67",
+      "status": "candidate"
+    },
+    {
+      "product_id": "mofusand",
+      "name_ja": "mofusand",
+      "name_en": "mofusand",
+      "country": "US",
+      "source": "AniList Trending",
+      "signal": "総合スコア 66.7 / 検索関心 63",
+      "status": "candidate"
+    },
+    {
+      "product_id": "pokemon-cards",
+      "name_ja": "ポケモンカード",
+      "name_en": "Pokemon Cards",
+      "country": "US",
+      "source": "Gemini候補",
+      "signal": "総合スコア 61.9 / 検索関心 71",
+      "status": "candidate"
+    },
+    {
+      "product_id": "tamagotchi",
+      "name_ja": "たまごっち",
+      "name_en": "Tamagotchi",
+      "country": "US",
+      "source": "eBay検索",
+      "signal": "総合スコア 42.3 / 検索関心 49",
+      "status": "candidate"
+    },
+    {
+      "product_id": "pompompurin",
+      "name_ja": "ポムポムプリン",
+      "name_en": "Pompompurin",
+      "country": "GB",
+      "source": "AniList Trending",
+      "signal": "総合スコア 97.1 / 検索関心 96",
+      "status": "candidate"
+    },
+    {
+      "product_id": "crayon-shinchan",
+      "name_ja": "クレヨンしんちゃん",
+      "name_en": "Crayon Shin-chan",
+      "country": "GB",
+      "source": "Gemini候補",
+      "signal": "総合スコア 94.2 / 検索関心 92",
+      "status": "candidate"
+    },
+    {
+      "product_id": "sonny-angel",
+      "name_ja": "Sonny Angel",
+      "name_en": "Sonny Angel",
+      "country": "GB",
+      "source": "eBay検索",
+      "signal": "総合スコア 92.1 / 検索関心 89",
+      "status": "candidate"
+    },
+    {
+      "product_id": "hello-kitty",
+      "name_ja": "ハローキティ",
+      "name_en": "Hello Kitty",
+      "country": "GB",
+      "source": "Google Trends",
+      "signal": "総合スコア 88.0 / 検索関心 93",
+      "status": "candidate"
+    },
+    {
+      "product_id": "mofusand",
+      "name_ja": "mofusand",
+      "name_en": "mofusand",
+      "country": "GB",
+      "source": "AniList Trending",
+      "signal": "総合スコア 83.4 / 検索関心 77",
+      "status": "candidate"
+    },
+    {
+      "product_id": "gunpla",
+      "name_ja": "ガンプラ",
+      "name_en": "Gunpla",
+      "country": "GB",
+      "source": "Gemini候補",
+      "signal": "総合スコア 76.4 / 検索関心 71",
+      "status": "candidate"
+    },
+    {
+      "product_id": "pokemon-cards",
+      "name_ja": "ポケモンカード",
+      "name_en": "Pokemon Cards",
+      "country": "GB",
+      "source": "eBay検索",
+      "signal": "総合スコア 70.5 / 検索関心 71",
+      "status": "candidate"
+    },
+    {
+      "product_id": "chiikawa",
+      "name_ja": "ちいかわ",
+      "name_en": "Chiikawa",
+      "country": "GB",
+      "source": "Google Trends",
+      "signal": "総合スコア 69.0 / 検索関心 68",
+      "status": "candidate"
+    },
+    {
+      "product_id": "pokemon-cards",
+      "name_ja": "ポケモンカード",
+      "name_en": "Pokemon Cards",
+      "country": "DE",
+      "source": "AniList Trending",
+      "signal": "総合スコア 100.0 / 検索関心 100",
+      "status": "candidate"
+    },
+    {
+      "product_id": "crayon-shinchan",
+      "name_ja": "クレヨンしんちゃん",
+      "name_en": "Crayon Shin-chan",
+      "country": "DE",
+      "source": "Gemini候補",
+      "signal": "総合スコア 89.5 / 検索関心 92",
+      "status": "candidate"
+    },
+    {
+      "product_id": "hello-kitty",
+      "name_ja": "ハローキティ",
+      "name_en": "Hello Kitty",
+      "country": "DE",
+      "source": "eBay検索",
+      "signal": "総合スコア 84.9 / 検索関心 79",
+      "status": "candidate"
+    },
+    {
+      "product_id": "sonny-angel",
+      "name_ja": "Sonny Angel",
+      "name_en": "Sonny Angel",
+      "country": "DE",
+      "source": "Google Trends",
+      "signal": "総合スコア 82.7 / 検索関心 76",
+      "status": "candidate"
+    },
+    {
+      "product_id": "gunpla",
+      "name_ja": "ガンプラ",
+      "name_en": "Gunpla",
+      "country": "DE",
+      "source": "AniList Trending",
+      "signal": "総合スコア 76.8 / 検索関心 69",
+      "status": "candidate"
+    },
+    {
+      "product_id": "pompompurin",
+      "name_ja": "ポムポムプリン",
+      "name_en": "Pompompurin",
+      "country": "DE",
+      "source": "Gemini候補",
+      "signal": "総合スコア 75.6 / 検索関心 76",
+      "status": "candidate"
+    },
+    {
+      "product_id": "chiikawa",
+      "name_ja": "ちいかわ",
+      "name_en": "Chiikawa",
+      "country": "DE",
+      "source": "eBay検索",
+      "signal": "総合スコア 61.5 / 検索関心 70",
+      "status": "candidate"
+    },
+    {
+      "product_id": "mofusand",
+      "name_ja": "mofusand",
+      "name_en": "mofusand",
+      "country": "DE",
+      "source": "Google Trends",
+      "signal": "総合スコア 57.9 / 検索関心 66",
+      "status": "candidate"
+    },
+    {
+      "product_id": "pompompurin",
+      "name_ja": "ポムポムプリン",
+      "name_en": "Pompompurin",
+      "country": "KR",
+      "source": "AniList Trending",
+      "signal": "総合スコア 97.0 / 検索関心 99",
+      "status": "candidate"
+    },
+    {
+      "product_id": "pokemon-cards",
+      "name_ja": "ポケモンカード",
+      "name_en": "Pokemon Cards",
+      "country": "KR",
+      "source": "Gemini候補",
+      "signal": "総合スコア 95.7 / 検索関心 94",
+      "status": "candidate"
+    },
+    {
+      "product_id": "sonny-angel",
+      "name_ja": "Sonny Angel",
+      "name_en": "Sonny Angel",
+      "country": "KR",
+      "source": "eBay検索",
+      "signal": "総合スコア 85.6 / 検索関心 80",
+      "status": "candidate"
+    },
+    {
+      "product_id": "chiikawa",
+      "name_ja": "ちいかわ",
+      "name_en": "Chiikawa",
+      "country": "KR",
+      "source": "Google Trends",
+      "signal": "総合スコア 81.2 / 検索関心 78",
+      "status": "candidate"
+    },
+    {
+      "product_id": "hello-kitty",
+      "name_ja": "ハローキティ",
+      "name_en": "Hello Kitty",
+      "country": "KR",
+      "source": "AniList Trending",
+      "signal": "総合スコア 74.2 / 検索関心 79",
+      "status": "candidate"
+    },
+    {
+      "product_id": "monchhichi",
+      "name_ja": "モンチッチ",
+      "name_en": "Monchhichi",
+      "country": "KR",
+      "source": "Gemini候補",
+      "signal": "総合スコア 66.6 / 検索関心 61",
+      "status": "candidate"
+    },
+    {
+      "product_id": "tamagotchi",
+      "name_ja": "たまごっち",
+      "name_en": "Tamagotchi",
+      "country": "KR",
+      "source": "eBay検索",
+      "signal": "総合スコア 54.5 / 検索関心 63",
+      "status": "candidate"
+    },
+    {
+      "product_id": "crayon-shinchan",
+      "name_ja": "クレヨンしんちゃん",
+      "name_en": "Crayon Shin-chan",
+      "country": "KR",
+      "source": "Google Trends",
+      "signal": "総合スコア 54.5 / 検索関心 63",
+      "status": "candidate"
+    },
+    {
+      "product_id": "chiikawa",
+      "name_ja": "ちいかわ",
+      "name_en": "Chiikawa",
+      "country": "JP",
+      "source": "AniList Trending",
+      "signal": "総合スコア 100.0 / 検索関心 100",
+      "status": "candidate"
+    },
+    {
+      "product_id": "pompompurin",
+      "name_ja": "ポムポムプリン",
+      "name_en": "Pompompurin",
+      "country": "JP",
+      "source": "Gemini候補",
+      "signal": "総合スコア 100.0 / 検索関心 100",
+      "status": "candidate"
+    },
+    {
+      "product_id": "pokemon-cards",
+      "name_ja": "ポケモンカード",
+      "name_en": "Pokemon Cards",
+      "country": "JP",
+      "source": "eBay検索",
+      "signal": "総合スコア 92.4 / 検索関心 100",
+      "status": "candidate"
+    },
+    {
+      "product_id": "hello-kitty",
+      "name_ja": "ハローキティ",
+      "name_en": "Hello Kitty",
+      "country": "JP",
+      "source": "Google Trends",
+      "signal": "総合スコア 84.9 / 検索関心 79",
+      "status": "candidate"
+    },
+    {
+      "product_id": "tamagotchi",
+      "name_ja": "たまごっち",
+      "name_en": "Tamagotchi",
+      "country": "JP",
+      "source": "AniList Trending",
+      "signal": "総合スコア 78.0 / 検索関心 82",
+      "status": "candidate"
+    },
+    {
+      "product_id": "crayon-shinchan",
+      "name_ja": "クレヨンしんちゃん",
+      "name_en": "Crayon Shin-chan",
+      "country": "JP",
+      "source": "Gemini候補",
+      "signal": "総合スコア 73.9 / 検索関心 72",
+      "status": "candidate"
+    },
+    {
+      "product_id": "sonny-angel",
+      "name_ja": "Sonny Angel",
+      "name_en": "Sonny Angel",
+      "country": "JP",
+      "source": "eBay検索",
+      "signal": "総合スコア 70.6 / 検索関心 79",
+      "status": "candidate"
+    },
+    {
+      "product_id": "gunpla",
+      "name_ja": "ガンプラ",
+      "name_en": "Gunpla",
+      "country": "JP",
+      "source": "Google Trends",
+      "signal": "総合スコア 60.1 / 検索関心 63",
+      "status": "candidate"
+    }
+  ]
+}
