@@ -25,7 +25,7 @@ UIは完成形に近い状態です。現在表示されているデータはサ
 実データの `data/snapshot.json` を読み込む場合は、フォルダ内でローカルサーバーを起動してください。
 
 ```powershell
-py -m http.server 8000
+py -m http.server 8000 --bind 127.0.0.1
 ```
 
 ブラウザで `http://localhost:8000` を開きます。
