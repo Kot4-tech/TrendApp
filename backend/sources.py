@@ -1,0 +1,230 @@
+"""Additional trend-source adapters.
+
+These functions are intentionally small and return candidate dictionaries in
+the same shape as collect.py. Key-required sources return an empty list when
+their environment variables are not configured.
+"""
+
+from __future__ import annotations
+
+import os
+import urllib.parse
+from datetime import date, timedelta
+
+from collect import request_json
+
+
+def candidate(name_ja, name_en, source, signal, country=None, **extra):
+    return {
+        "product_id": None,
+        "name_ja": name_ja or name_en,
+        "name_en": name_en or name_ja,
+        "country": country,
+        "source": source,
+        "signal": signal,
+        "status": "candidate",
+        **extra,
+    }
+
+
+def fetch_jikan_top(limit=20):
+    result = request_json(f"https://api.jikan.moe/v4/top/anime?limit={limit}&sfw=true")
+    rows = []
+    for item in result.get("data") or []:
+        rows.append(candidate(
+            item.get("title_japanese"),
+            item.get("title_english") or item.get("title"),
+            "Jikan / MyAnimeList",
+            f"rank {item.get('rank')} / score {item.get('score')} / members {item.get('members')}",
+            mal_id=item.get("mal_id"),
+        ))
+    return rows
+
+
+def fetch_kitsu_trending(limit=20):
+    query = urllib.parse.urlencode({"page[limit]": limit, "sort": "-userCount"})
+    result = request_json(f"https://kitsu.app/api/edge/anime?{query}")
+    rows = []
+    for item in result.get("data") or []:
+        attrs = item.get("attributes") or {}
+        titles = attrs.get("titles") or {}
+        rows.append(candidate(
+            titles.get("ja_jp"),
+            titles.get("en") or attrs.get("canonicalTitle"),
+            "Kitsu",
+            f"userCount {attrs.get('userCount')} / rating {attrs.get('averageRating')}",
+            kitsu_id=item.get("id"),
+        ))
+    return rows
+
+
+def fetch_mangadex_popular(limit=20):
+    query = urllib.parse.urlencode({
+        "limit": limit,
+        "order[followedCount]": "desc",
+        "includes[]": "cover_art",
+    })
+    result = request_json(f"https://api.mangadex.org/manga?{query}")
+    rows = []
+    for item in result.get("data") or []:
+        attrs = item.get("attributes") or {}
+        title = attrs.get("title") or {}
+        rows.append(candidate(
+            title.get("ja"),
+            title.get("en") or next(iter(title.values()), ""),
+            "MangaDex",
+            "followedCount順の人気マンガ候補",
+            mangadex_id=item.get("id"),
+        ))
+    return rows
+
+
+def fetch_wikipedia_top(country_code="US", limit=20):
+    # Wikimedia top pageviews are per project, not per country. Use language
+    # projects as a practical proxy and keep the requested country in the row.
+    projects = {"US": "en.wikipedia", "GB": "en.wikipedia", "DE": "de.wikipedia", "KR": "ko.wikipedia", "JP": "ja.wikipedia"}
+    project = projects.get(country_code, "en.wikipedia")
+    target = date.today() - timedelta(days=2)
+    url = (
+        "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/"
+        f"{project}/all-access/{target:%Y/%m/%d}"
+    )
+    result = request_json(url, headers={"User-Agent": "TrendScope/0.1 (student project)"})
+    articles = (((result.get("items") or [{}])[0]).get("articles") or [])[:limit]
+    return [
+        candidate(
+            article.get("article", "").replace("_", " "),
+            article.get("article", "").replace("_", " "),
+            "Wikipedia Pageviews",
+            f"views {article.get('views')} / rank {article.get('rank')}",
+            country=country_code,
+        )
+        for article in articles
+    ]
+
+
+def fetch_bluesky_search(keyword, limit=25):
+    query = urllib.parse.urlencode({"q": keyword, "limit": limit})
+    result = request_json(f"https://public.api.bsky.app/xrpc/app.bsky.feed.searchPosts?{query}")
+    posts = result.get("posts") or []
+    return {
+        "source": "Bluesky",
+        "keyword": keyword,
+        "post_count_sample": len(posts),
+        "like_count_sample": sum((post.get("likeCount") or 0) for post in posts),
+    }
+
+
+def fetch_youtube_search(keyword, country_code="US", limit=10):
+    api_key = os.getenv("YOUTUBE_API_KEY")
+    if not api_key:
+        return None
+    query = urllib.parse.urlencode({
+        "part": "snippet",
+        "type": "video",
+        "q": keyword,
+        "regionCode": country_code,
+        "maxResults": limit,
+        "order": "viewCount",
+        "key": api_key,
+    })
+    result = request_json(f"https://www.googleapis.com/youtube/v3/search?{query}")
+    return {
+        "source": "YouTube Data API",
+        "keyword": keyword,
+        "country": country_code,
+        "video_count_sample": len(result.get("items") or []),
+    }
+
+
+def fetch_tmdb_trending(limit=20):
+    api_key = os.getenv("TMDB_API_KEY")
+    if not api_key:
+        return []
+    query = urllib.parse.urlencode({"api_key": api_key, "language": "ja-JP"})
+    result = request_json(f"https://api.themoviedb.org/3/trending/all/day?{query}")
+    rows = []
+    for item in (result.get("results") or [])[:limit]:
+        name = item.get("title") or item.get("name") or ""
+        rows.append(candidate(
+            name,
+            item.get("original_title") or item.get("original_name") or name,
+            "TMDB",
+            f"popularity {item.get('popularity')} / media {item.get('media_type')}",
+            tmdb_id=item.get("id"),
+        ))
+    return rows
+
+
+def fetch_rawg_popular(limit=20):
+    api_key = os.getenv("RAWG_API_KEY")
+    if not api_key:
+        return []
+    query = urllib.parse.urlencode({"key": api_key, "page_size": limit, "ordering": "-added"})
+    result = request_json(f"https://api.rawg.io/api/games?{query}")
+    return [
+        candidate(
+            item.get("name"),
+            item.get("name"),
+            "RAWG",
+            f"added {item.get('added')} / rating {item.get('rating')}",
+            rawg_id=item.get("id"),
+        )
+        for item in result.get("results") or []
+    ]
+
+
+def fetch_etsy_count(keyword, limit=25):
+    api_key = os.getenv("ETSY_API_KEY")
+    if not api_key:
+        return None
+    query = urllib.parse.urlencode({"keywords": keyword, "limit": limit})
+    result = request_json(
+        f"https://openapi.etsy.com/v3/application/listings/active?{query}",
+        headers={"x-api-key": api_key},
+    )
+    return {"source": "Etsy API", "keyword": keyword, "count": result.get("count")}
+
+
+def fetch_rakuten_count(keyword):
+    app_id = os.getenv("RAKUTEN_APPLICATION_ID")
+    if not app_id:
+        return None
+    query = urllib.parse.urlencode({
+        "applicationId": app_id,
+        "keyword": keyword,
+        "hits": 1,
+        "format": "json",
+    })
+    result = request_json(f"https://app.rakuten.co.jp/services/api/IchibaItem/Search/20220601?{query}")
+    return {"source": "楽天市場API", "keyword": keyword, "count": result.get("count")}
+
+
+def quality_gate(candidate_row, *, ip_score, source_count, has_market_signal, has_search_signal):
+    """Return True when a candidate may enter the automatic ranking.
+
+    The gate is deliberately strict because the design goal is no daily
+    human intervention. Weak candidates stay in the candidate pool.
+    """
+    if ip_score < 0.72:
+        return False
+    if source_count < 2:
+        return False
+    if not (has_market_signal or has_search_signal):
+        return False
+    if candidate_row.get("status") == "rejected":
+        return False
+    return True
+
+
+def fetch_yahoo_shopping_count(keyword):
+    app_id = os.getenv("YAHOO_SHOPPING_CLIENT_ID")
+    if not app_id:
+        return None
+    query = urllib.parse.urlencode({
+        "appid": app_id,
+        "query": keyword,
+        "results": 1,
+    })
+    result = request_json(f"https://shopping.yahooapis.jp/ShoppingWebService/V3/itemSearch?{query}")
+    return {"source": "Yahoo!ショッピング", "keyword": keyword, "count": result.get("totalResultsAvailable")}

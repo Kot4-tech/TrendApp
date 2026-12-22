@@ -1,0 +1,175 @@
+{
+  "policy": "free_only",
+  "sources": [
+    {
+      "auth": "none",
+      "id": "google-trends-rss",
+      "name": "Google Trends RSS",
+      "role": "discovery",
+      "signal": "国ごとの現在の検索トレンド",
+      "status": "implemented",
+      "cost": "free",
+      "free_type": "no_key"
+    },
+    {
+      "auth": "none",
+      "id": "google-trends-compare",
+      "name": "Google Trends比較",
+      "role": "verification",
+      "signal": "候補同士の検索関心を共通スケールで比較",
+      "status": "implemented",
+      "cost": "free",
+      "free_type": "no_key"
+    },
+    {
+      "auth": "none",
+      "id": "anilist",
+      "name": "AniList",
+      "role": "discovery_verification_factor",
+      "signal": "アニメのトレンド、人気度、放送予定",
+      "status": "implemented",
+      "cost": "free",
+      "free_type": "no_key"
+    },
+    {
+      "auth": "none",
+      "id": "jikan",
+      "name": "Jikan / MyAnimeList",
+      "role": "discovery_verification",
+      "signal": "MAL順位、スコア、季節アニメ",
+      "status": "adapter",
+      "cost": "free",
+      "free_type": "no_key"
+    },
+    {
+      "auth": "none",
+      "id": "kitsu",
+      "name": "Kitsu",
+      "role": "discovery_verification",
+      "signal": "アニメ・マンガ人気度",
+      "status": "adapter",
+      "cost": "free",
+      "free_type": "no_key"
+    },
+    {
+      "auth": "none",
+      "id": "mangadex",
+      "name": "MangaDex",
+      "role": "discovery",
+      "signal": "マンガ更新・人気作品",
+      "status": "adapter",
+      "cost": "free",
+      "free_type": "no_key"
+    },
+    {
+      "auth": "none",
+      "id": "wikipedia-pageviews",
+      "name": "Wikipedia Pageviews",
+      "role": "discovery_verification",
+      "signal": "記事閲覧数の伸び",
+      "status": "adapter",
+      "cost": "free",
+      "free_type": "no_key"
+    },
+    {
+      "auth": "free_account_optional",
+      "id": "bluesky",
+      "name": "Bluesky",
+      "role": "discovery_verification",
+      "signal": "公開投稿の言及量。検索は認証が必要な場合がある",
+      "status": "adapter",
+      "cost": "free",
+      "free_type": "free_key_or_quota"
+    },
+    {
+      "auth": "api_key",
+      "id": "youtube",
+      "name": "YouTube Data API",
+      "role": "discovery_verification_factor",
+      "signal": "動画数、再生数、国別人気動画",
+      "status": "adapter",
+      "cost": "free",
+      "free_type": "free_key_or_quota"
+    },
+    {
+      "auth": "client_id_secret",
+      "id": "twitch",
+      "name": "Twitch API",
+      "role": "discovery_verification",
+      "signal": "配信カテゴリ、視聴者数",
+      "status": "adapter",
+      "cost": "free",
+      "free_type": "free_key_or_quota"
+    },
+    {
+      "auth": "api_key",
+      "id": "tmdb",
+      "name": "TMDB",
+      "role": "discovery_factor",
+      "signal": "映画・ドラマのトレンドと公開日",
+      "status": "adapter",
+      "cost": "free",
+      "free_type": "free_key_or_quota"
+    },
+    {
+      "auth": "api_key",
+      "id": "rawg",
+      "name": "RAWG",
+      "role": "discovery_verification",
+      "signal": "ゲーム人気度",
+      "status": "adapter",
+      "cost": "free",
+      "free_type": "free_key_or_quota"
+    },
+    {
+      "auth": "client_id_secret",
+      "id": "ebay",
+      "name": "eBay Browse API",
+      "role": "market",
+      "signal": "海外出品数と価格",
+      "status": "implemented",
+      "cost": "free",
+      "free_type": "free_key_or_quota"
+    },
+    {
+      "auth": "api_key",
+      "id": "etsy",
+      "name": "Etsy API",
+      "role": "market",
+      "signal": "ハンドメイド・コレクション出品",
+      "status": "adapter",
+      "cost": "free",
+      "free_type": "free_key_or_quota"
+    },
+    {
+      "auth": "application_id",
+      "id": "rakuten",
+      "name": "楽天市場API",
+      "role": "market",
+      "signal": "日本国内の商品数と価格",
+      "status": "adapter",
+      "cost": "free",
+      "free_type": "free_key_or_quota"
+    },
+    {
+      "auth": "api_key",
+      "id": "gemini",
+      "name": "Gemini API",
+      "role": "classification_factor",
+      "signal": "キャラIP判定、候補生成、要因候補",
+      "status": "implemented",
+      "cost": "free",
+      "free_type": "free_key_or_quota"
+    },
+    {
+      "id": "yahoo-shopping",
+      "name": "Yahoo!ショッピング商品検索API",
+      "role": "market",
+      "auth": "client_id",
+      "status": "adapter",
+      "signal": "日本国内の商品数と価格",
+      "cost": "free",
+      "free_type": "free_key_or_quota"
+    }
+  ]
+}

@@ -1,0 +1,246 @@
+{
+  "countries": [
+    {
+      "code": "US",
+      "name_en": "United States",
+      "name_ja": "アメリカ"
+    },
+    {
+      "code": "GB",
+      "name_en": "United Kingdom",
+      "name_ja": "イギリス"
+    },
+    {
+      "code": "DE",
+      "name_en": "Germany",
+      "name_ja": "ドイツ"
+    },
+    {
+      "code": "FR",
+      "name_en": "France",
+      "name_ja": "フランス"
+    },
+    {
+      "code": "IT",
+      "name_en": "Italy",
+      "name_ja": "イタリア"
+    },
+    {
+      "code": "ES",
+      "name_en": "Spain",
+      "name_ja": "スペイン"
+    },
+    {
+      "code": "CA",
+      "name_en": "Canada",
+      "name_ja": "カナダ"
+    },
+    {
+      "code": "AU",
+      "name_en": "Australia",
+      "name_ja": "オーストラリア"
+    },
+    {
+      "code": "NL",
+      "name_en": "Netherlands",
+      "name_ja": "オランダ"
+    },
+    {
+      "code": "PL",
+      "name_en": "Poland",
+      "name_ja": "ポーランド"
+    },
+    {
+      "code": "SG",
+      "name_en": "Singapore",
+      "name_ja": "シンガポール"
+    },
+    {
+      "code": "HK",
+      "name_en": "Hong Kong",
+      "name_ja": "香港"
+    },
+    {
+      "code": "KR",
+      "name_en": "South Korea",
+      "name_ja": "韓国"
+    },
+    {
+      "code": "TW",
+      "name_en": "Taiwan",
+      "name_ja": "台湾"
+    },
+    {
+      "code": "TH",
+      "name_en": "Thailand",
+      "name_ja": "タイ"
+    },
+    {
+      "code": "ID",
+      "name_en": "Indonesia",
+      "name_ja": "インドネシア"
+    },
+    {
+      "code": "PH",
+      "name_en": "Philippines",
+      "name_ja": "フィリピン"
+    },
+    {
+      "code": "BR",
+      "name_en": "Brazil",
+      "name_ja": "ブラジル"
+    },
+    {
+      "code": "MX",
+      "name_en": "Mexico",
+      "name_ja": "メキシコ"
+    },
+    {
+      "code": "JP",
+      "name_en": "Japan",
+      "name_ja": "日本（基準）"
+    }
+  ],
+  "products": [
+    {
+      "anilist_id": 140842,
+      "anilist_search": "Chiikawa",
+      "ebay_keyword": "chiikawa plush japan",
+      "id": "chiikawa",
+      "name_en": "Chiikawa",
+      "name_ja": "ちいかわ",
+      "tags": [
+        "キャラクター",
+        "ぬいぐるみ",
+        "アニメ"
+      ],
+      "trends_keyword": "chiikawa"
+    },
+    {
+      "anilist_id": null,
+      "anilist_search": null,
+      "ebay_keyword": "mofusand plush japan",
+      "id": "mofusand",
+      "name_en": "mofusand",
+      "name_ja": "mofusand",
+      "tags": [
+        "キャラクター",
+        "猫",
+        "雑貨"
+      ],
+      "trends_keyword": "mofusand"
+    },
+    {
+      "anilist_id": null,
+      "anilist_search": null,
+      "ebay_keyword": "monchhichi plush japan",
+      "id": "monchhichi",
+      "name_en": "Monchhichi",
+      "name_ja": "モンチッチ",
+      "tags": [
+        "キャラクター",
+        "ぬいぐるみ",
+        "レトロ"
+      ],
+      "trends_keyword": "monchhichi"
+    },
+    {
+      "anilist_id": null,
+      "anilist_search": null,
+      "ebay_keyword": "sonny angel hippers japan",
+      "id": "sonny-angel",
+      "name_en": "Sonny Angel",
+      "name_ja": "Sonny Angel",
+      "tags": [
+        "フィギュア",
+        "ブラインドボックス",
+        "雑貨"
+      ],
+      "trends_keyword": "sonny angel hippers"
+    },
+    {
+      "anilist_id": null,
+      "anilist_search": null,
+      "ebay_keyword": "tamagotchi japan limited",
+      "id": "tamagotchi",
+      "name_en": "Tamagotchi",
+      "name_ja": "たまごっち",
+      "tags": [
+        "玩具",
+        "電子ペット",
+        "レトロ"
+      ],
+      "trends_keyword": "tamagotchi"
+    },
+    {
+      "anilist_id": null,
+      "anilist_search": "Crayon Shin-chan",
+      "ebay_keyword": "crayon shin chan plush japan",
+      "id": "crayon-shinchan",
+      "name_en": "Crayon Shin-chan",
+      "name_ja": "クレヨンしんちゃん",
+      "tags": [
+        "アニメ",
+        "キャラクター",
+        "雑貨"
+      ],
+      "trends_keyword": "crayon shin chan"
+    },
+    {
+      "anilist_id": null,
+      "anilist_search": null,
+      "ebay_keyword": "pompompurin plush japan",
+      "id": "pompompurin",
+      "name_en": "Pompompurin",
+      "name_ja": "ポムポムプリン",
+      "tags": [
+        "サンリオ",
+        "キャラクター",
+        "ぬいぐるみ"
+      ],
+      "trends_keyword": "pompompurin"
+    },
+    {
+      "anilist_id": null,
+      "anilist_search": null,
+      "ebay_keyword": "hello kitty japan limited plush",
+      "id": "hello-kitty",
+      "name_en": "Hello Kitty",
+      "name_ja": "ハローキティ",
+      "tags": [
+        "サンリオ",
+        "キャラクター",
+        "日本限定"
+      ],
+      "trends_keyword": "hello kitty japan limited"
+    },
+    {
+      "anilist_id": null,
+      "anilist_search": "Mobile Suit Gundam",
+      "ebay_keyword": "gunpla limited japan model kit",
+      "id": "gunpla",
+      "name_en": "Gunpla",
+      "name_ja": "ガンプラ",
+      "tags": [
+        "ホビー",
+        "プラモデル",
+        "アニメ"
+      ],
+      "trends_keyword": "gunpla"
+    },
+    {
+      "anilist_id": null,
+      "anilist_search": "Pokemon",
+      "ebay_keyword": "japanese pokemon cards booster box",
+      "id": "pokemon-cards",
+      "name_en": "Pokemon Cards",
+      "name_ja": "ポケモンカード",
+      "tags": [
+        "トレーディングカード",
+        "コレクション",
+        "ゲーム"
+      ],
+      "trends_keyword": "japanese pokemon cards"
+    }
+  ]
+}
