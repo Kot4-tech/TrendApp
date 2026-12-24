@@ -28,7 +28,10 @@ def candidate(name_ja, name_en, source, signal, country=None, **extra):
 
 
 def fetch_jikan_top(limit=20):
-    result = request_json(f"https://api.jikan.moe/v4/top/anime?limit={limit}&sfw=true")
+    try:
+        result = request_json(f"https://api.jikan.moe/v4/top/anime?limit={limit}&sfw=true&filter=airing", timeout=60)
+    except Exception:
+        result = request_json(f"https://api.jikan.moe/v4/top/anime?limit={limit}&sfw=true&filter=airing", timeout=60)
     rows = []
     for item in result.get("data") or []:
         rows.append(candidate(
@@ -37,13 +40,17 @@ def fetch_jikan_top(limit=20):
             "Jikan / MyAnimeList",
             f"rank {item.get('rank')} / score {item.get('score')} / members {item.get('members')}",
             mal_id=item.get("mal_id"),
+            aliases=[item.get("title"), item.get("title_english"), item.get("title_japanese")],
         ))
     return rows
 
 
 def fetch_kitsu_trending(limit=20):
-    query = urllib.parse.urlencode({"page[limit]": limit, "sort": "-userCount"})
-    result = request_json(f"https://kitsu.app/api/edge/anime?{query}")
+    query = urllib.parse.urlencode({"limit": limit})
+    result = request_json(
+        f"https://kitsu.app/api/edge/trending/anime?{query}",
+        headers={"Accept": "application/vnd.api+json"},
+    )
     rows = []
     for item in result.get("data") or []:
         attrs = item.get("attributes") or {}
@@ -54,6 +61,7 @@ def fetch_kitsu_trending(limit=20):
             "Kitsu",
             f"userCount {attrs.get('userCount')} / rating {attrs.get('averageRating')}",
             kitsu_id=item.get("id"),
+            aliases=[titles.get("en"), titles.get("en_jp"), titles.get("ja_jp"), attrs.get("canonicalTitle")],
         ))
     return rows
 
@@ -69,12 +77,16 @@ def fetch_mangadex_popular(limit=20):
     for item in result.get("data") or []:
         attrs = item.get("attributes") or {}
         title = attrs.get("title") or {}
+        aliases = list(title.values())
+        for alt in attrs.get("altTitles") or []:
+            aliases.extend(alt.values())
         rows.append(candidate(
             title.get("ja"),
             title.get("en") or next(iter(title.values()), ""),
             "MangaDex",
             "followedCount順の人気マンガ候補",
             mangadex_id=item.get("id"),
+            aliases=aliases,
         ))
     return rows
 
@@ -82,7 +94,15 @@ def fetch_mangadex_popular(limit=20):
 def fetch_wikipedia_top(country_code="US", limit=20):
     # Wikimedia top pageviews are per project, not per country. Use language
     # projects as a practical proxy and keep the requested country in the row.
-    projects = {"US": "en.wikipedia", "GB": "en.wikipedia", "DE": "de.wikipedia", "KR": "ko.wikipedia", "JP": "ja.wikipedia"}
+    projects = {
+        "US": "en.wikipedia", "GB": "en.wikipedia", "DE": "de.wikipedia",
+        "FR": "fr.wikipedia", "IT": "it.wikipedia", "ES": "es.wikipedia",
+        "CA": "en.wikipedia", "AU": "en.wikipedia", "NL": "nl.wikipedia",
+        "PL": "pl.wikipedia", "SG": "en.wikipedia", "HK": "zh.wikipedia",
+        "KR": "ko.wikipedia", "TW": "zh.wikipedia", "TH": "th.wikipedia",
+        "ID": "id.wikipedia", "PH": "en.wikipedia", "BR": "pt.wikipedia",
+        "MX": "es.wikipedia", "JP": "ja.wikipedia",
+    }
     project = projects.get(country_code, "en.wikipedia")
     target = date.today() - timedelta(days=2)
     url = (

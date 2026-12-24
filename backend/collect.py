@@ -67,7 +67,7 @@ def redact_url(url):
 
 def request_json(url, *, method="GET", headers=None, payload=None, form=None, timeout=30):
     body = None
-    request_headers = {"Accept": "application/json", **(headers or {})}
+    request_headers = {"Accept": "application/json", "User-Agent": "TrendWatcher/0.1 (student project)", **(headers or {})}
     if payload is not None:
         body = json.dumps(payload).encode("utf-8")
         request_headers["Content-Type"] = "application/json"
@@ -166,6 +166,7 @@ def fetch_anilist_trending(limit=20):
                 "signal": f"trending {media.get('trending')} / popularity {media.get('popularity')}",
                 "status": "candidate",
                 "anilist_id": media.get("id"),
+                "aliases": [title.get("romaji"), title.get("native"), title.get("english")],
             }
         )
     return candidates
@@ -402,6 +403,17 @@ def main():
     products = master["products"] + [
         candidate for candidate in approved_candidates if candidate.get("id") not in known_ids
     ]
+    if args.postgres:
+        try:
+            from db import load_products
+
+            known_ids = {product["id"] for product in products}
+            products.extend(
+                product for product in load_products() if product["id"] not in known_ids
+            )
+            print(f"PostgreSQL products: {len(products)} tracked")
+        except Exception as error:
+            print(f"PostgreSQL products skipped: {error}", file=sys.stderr)
     products = products[: args.limit]
     today = date.today().isoformat()
 
@@ -453,6 +465,15 @@ def main():
                     print(f"  Wikipedia Pageviews {country['code']} skipped: {error}", file=sys.stderr)
         except Exception as error:
             print(f"  Extra sources skipped: {error}", file=sys.stderr)
+
+    if discovered_candidates:
+        from candidates import process_candidates
+
+        discovered_candidates, accepted_products = process_candidates(discovered_candidates, products)
+        known_product_ids = {product["id"] for product in products}
+        products = (products + [p for p in accepted_products if p["id"] not in known_product_ids])[: args.limit]
+        accepted_count = sum(1 for c in discovered_candidates if c["status"] == "accepted")
+        print(f"Candidates: {len(discovered_candidates)} merged, {accepted_count} accepted")
 
     print("Fetching AniList...")
     anilist = {}

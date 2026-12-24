@@ -283,3 +283,22 @@ def save_collection(products, rows, candidates, factors, run_date, error_summary
         "factors": factor_count,
         "status": status,
     }
+
+
+def load_products(limit=50):
+    """Load active products already accepted into the database."""
+    with connect() as connection:
+        with connection.cursor() as cursor:
+            cursor.execute(
+                """
+                SELECT id, name_ja, name_en, trends_keyword, ebay_keyword,
+                       anilist_search, anilist_id, tags
+                FROM products
+                WHERE is_active = true
+                ORDER BY updated_at DESC
+                LIMIT %s
+                """,
+                (limit,),
+            )
+            columns = [column.name for column in cursor.description]
+            return [dict(zip(columns, row)) for row in cursor.fetchall()]

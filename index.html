@@ -116,7 +116,7 @@ body{background:linear-gradient(135deg,#19b8a6 0,#35c7b4 42%,#8fe3d4 100%)}
           <h2 id="rankingTitle">国別ランキング</h2>
           <p id="rankingSub">品質ゲートを通った候補だけ表示</p>
         </div>
-        <span class="sample">サンプル</span>
+        <span class="sample" id="modeBadge">サンプル</span>
       </div>
       <nav id="countryTabs" class="tabs" aria-label="国"></nav>
       <ol id="rankingList" class="ranking"></ol>
@@ -3022,6 +3022,7 @@ async function init() {
   }
   productById = Object.fromEntries(data.products.map((p) => [p.id, p]));
   $("updatedAt").textContent = `${data.date} 更新${data.mode === "sample" ? "（サンプル）" : ""}`;
+  $("modeBadge").textContent = data.mode === "sample" ? "サンプル" : "実データ";
   selectedProductId = rowsForCountry(selectedCountry)[0]?.product_id || null;
   render();
 }
