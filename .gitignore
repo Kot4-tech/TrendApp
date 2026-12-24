@@ -10,7 +10,7 @@ __pycache__/
 venv/
 
 # local data / caches
-data/latest.json
+data/snapshot.json
 .cache/
 *.sqlite3
 

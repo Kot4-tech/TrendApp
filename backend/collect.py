@@ -25,7 +25,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PRODUCTS_PATH = ROOT / "data" / "products.json"
 CANDIDATES_PATH = ROOT / "data" / "candidates.json"
-OUTPUT_PATH = ROOT / "data" / "latest.json"
+OUTPUT_PATH = ROOT / "data" / "snapshot.json"
 ENV_PATH = ROOT / ".env"
 
 EBAY_MARKETPLACES = {
@@ -41,14 +41,6 @@ EBAY_MARKETPLACES = {
     "PL": "EBAY_PL",
     "SG": "EBAY_SG",
     "HK": "EBAY_HK",
-    "KR": "EBAY_US",
-    "TW": "EBAY_US",
-    "TH": "EBAY_US",
-    "ID": "EBAY_US",
-    "PH": "EBAY_US",
-    "BR": "EBAY_US",
-    "MX": "EBAY_US",
-    "JP": "EBAY_US",
 }
 
 
@@ -61,6 +53,16 @@ def load_env() -> None:
             continue
         key, value = line.split("=", 1)
         os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+
+
+def redact_url(url):
+    parts = urllib.parse.urlsplit(url)
+    query = []
+    for key, value in urllib.parse.parse_qsl(parts.query, keep_blank_values=True):
+        if key.lower() in {"api_key", "key", "appid", "applicationid", "client_id", "client_secret", "access_token", "token"}:
+            value = "***"
+        query.append((key, value))
+    return urllib.parse.urlunsplit((parts.scheme, parts.netloc, parts.path, urllib.parse.urlencode(query), ""))
 
 
 def request_json(url, *, method="GET", headers=None, payload=None, form=None, timeout=30):
@@ -80,7 +82,7 @@ def request_json(url, *, method="GET", headers=None, payload=None, form=None, ti
             return json.loads(text) if text else {}
     except urllib.error.HTTPError as error:
         detail = error.read().decode("utf-8", errors="replace")[:500]
-        raise RuntimeError(f"HTTP {error.code} from {url}: {detail}") from error
+        raise RuntimeError(f"HTTP {error.code} from {redact_url(url)}: {detail}") from error
 
 
 def fetch_anilist(product):
@@ -225,7 +227,7 @@ def ebay_token():
 
 
 def fetch_ebay(token, product, country_code):
-    if not token:
+    if not token or country_code not in EBAY_MARKETPLACES:
         return {"ebay_count": None, "ebay_median_price": None}
 
     environment = os.getenv("EBAY_ENV", "production").lower()
@@ -518,9 +520,16 @@ def main():
         "anilist": anilist,
     }
 
+    usable_rows = [row for row in rows if row["trends_score"] is not None or row["ebay_count"] is not None]
+    if not usable_rows:
+        print("No usable metrics collected; keeping the previous snapshot.", file=sys.stderr)
+        return
+
     output_path = Path(args.output)
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(json.dumps(output, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp_path = output_path.with_suffix(output_path.suffix + ".tmp")
+    tmp_path.write_text(json.dumps(output, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp_path.replace(output_path)
     print(f"Wrote {len(rows)} rows to {output_path}")
 
     if args.supabase:
