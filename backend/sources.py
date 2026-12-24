@@ -312,23 +312,34 @@ def fetch_wikipedia_views(products, countries):
     for country in countries:
         project = WIKIPEDIA_PROJECTS.get(country["code"], "en.wikipedia")
         for product in products:
-            title = product.get("name_ja") if country["code"] == "JP" else product.get("name_en")
+            title_overrides = {
+                "pokemon-cards": {"JP": "ポケモンカードゲーム", "EN": "Pokémon Trading Card Game"},
+                "one-piece": {"JP": "ONE PIECE", "EN": "One Piece"},
+            }
+            override = title_overrides.get(product["id"], {})
+            title = override.get("JP" if country["code"] == "JP" else "EN") or (
+                product.get("name_ja") if country["code"] == "JP" else product.get("name_en")
+            )
             title = (title or product.get("name_en") or product.get("name_ja") or "").strip()
             if not title:
                 continue
             value = _wikipedia_views_for_title(project, title, target)
-            if value is None:
+            if value is None or value < 50:
                 resolved = _wikipedia_resolve_title(project, title)
                 if resolved and resolved != title:
-                    value = _wikipedia_views_for_title(project, resolved, target)
+                    resolved_value = _wikipedia_views_for_title(project, resolved, target)
+                    if resolved_value is not None:
+                        value = max(value or 0, resolved_value)
             if value is None and project != "en.wikipedia":
                 english_title = (product.get("name_en") or title).strip()
                 if english_title not in english_cache:
                     english_value = _wikipedia_views_for_title("en.wikipedia", english_title, target)
-                    if english_value is None:
+                    if english_value is None or english_value < 50:
                         resolved = _wikipedia_resolve_title("en.wikipedia", english_title)
                         if resolved and resolved != english_title:
-                            english_value = _wikipedia_views_for_title("en.wikipedia", resolved, target)
+                            resolved_value = _wikipedia_views_for_title("en.wikipedia", resolved, target)
+                            if resolved_value is not None:
+                                english_value = max(english_value or 0, resolved_value)
                     english_cache[english_title] = english_value
                 value = english_cache[english_title]
                 if value is not None:

@@ -233,7 +233,10 @@ def fetch_ebay(token, product, country_code):
 
     environment = os.getenv("EBAY_ENV", "production").lower()
     host = "api.sandbox.ebay.com" if environment == "sandbox" else "api.ebay.com"
-    query = urllib.parse.urlencode({"q": product["ebay_keyword"], "limit": "50"})
+    keyword = product.get("ebay_keyword") or product.get("name_en") or product["id"]
+    if "japan" not in keyword.lower() and len(keyword.split()) <= 3:
+        keyword = f'"{keyword}" japan'
+    query = urllib.parse.urlencode({"q": keyword, "limit": "50"})
     result = request_json(
         f"https://{host}/buy/browse/v1/item_summary/search?{query}",
         headers={
@@ -631,6 +634,31 @@ def main():
         "factors": factors,
         "anilist": anilist,
     }
+
+    # Market counts saturate on an absolute log scale (ONE PIECE has millions
+    # of listings), so rescore market strength relative to each country.
+    market_max_by_country = {}
+    for row in rows:
+        counts = [
+            value
+            for value in [row.get("ebay_count"), row.get("etsy_count"), row.get("rakuten_count"), row.get("yahoo_count")]
+            if value is not None
+        ]
+        row["market_count"] = max(counts) if counts else None
+        if row["market_count"] is not None:
+            code = row["country"]
+            market_max_by_country[code] = max(market_max_by_country.get(code, 0), row["market_count"])
+    for row in rows:
+        max_count = market_max_by_country.get(row["country"], 0)
+        if row.get("market_count") is not None and max_count > 0:
+            market_score = 100 * math.log10(row["market_count"] + 1) / math.log10(max_count + 1)
+        else:
+            market_score = 0
+        row["market_score"] = round(market_score, 1)
+        row["score"] = round(
+            min(100.0, (row.get("trends_score") or 0) * 0.58 + market_score * 0.24 + row.get("country_boost", 0)),
+            1,
+        )
 
     usable_rows = [
         row for row in rows
