@@ -137,10 +137,10 @@ def _save_metrics(cursor, rows):
             INSERT INTO daily_metrics (
                 metric_date, product_id, country_code, trends_score,
                 ebay_count, etsy_count, rakuten_count, yahoo_count,
-                ebay_median_price, review_growth, favorite_count, score,
+                ebay_median_price, review_growth, favorite_count, wiki_views, score,
                 collected_at
             )
-            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, now())
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, now())
             ON CONFLICT (metric_date, product_id, country_code) DO UPDATE SET
                 trends_score = EXCLUDED.trends_score,
                 ebay_count = EXCLUDED.ebay_count,
@@ -150,6 +150,7 @@ def _save_metrics(cursor, rows):
                 ebay_median_price = EXCLUDED.ebay_median_price,
                 review_growth = EXCLUDED.review_growth,
                 favorite_count = EXCLUDED.favorite_count,
+                wiki_views = EXCLUDED.wiki_views,
                 score = EXCLUDED.score,
                 collected_at = now()
             """,
@@ -165,6 +166,7 @@ def _save_metrics(cursor, rows):
                 row.get("ebay_median_price"),
                 row.get("review_growth"),
                 row.get("favorite_count"),
+                row.get("wiki_views"),
                 row.get("score"),
             ),
         )

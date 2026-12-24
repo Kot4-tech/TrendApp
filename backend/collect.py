@@ -284,13 +284,20 @@ def fetch_trends(products, countries, delay_seconds):
 
             keywords = [product["trends_keyword"] for product in group]
             print(f"Trends {country['code']}: {', '.join(keywords)}")
-            result = download_google_trends_comparison(
-                keywords,
-                geo=country["code"],
-                timeframe="today 3-m",
-                cache="disk",
-                cookies="disk",
-            )
+            try:
+                result = download_google_trends_comparison(
+                    keywords,
+                    geo=country["code"],
+                    timeframe="today 3-m",
+                    cache="disk",
+                    cookies="disk",
+                )
+            except Exception as error:
+                print(f"Trends skipped for {country['code']}: {error}", file=sys.stderr)
+                if "429" in str(error):
+                    print("Google Trends rate limit reached; stopping Trends collection.", file=sys.stderr)
+                    return scores
+                continue
             averages = result.get("averages") or {}
             if anchor_average is None:
                 anchor_average = max(float(averages.get(anchor["trends_keyword"]) or 0), 1.0)
@@ -342,10 +349,11 @@ def fetch_factor_candidates(products, limit):
     return factors
 
 
-def calculate_score(trends_score, ebay_count):
-    trends_part = (trends_score or 0) * 0.72
-    ebay_part = min(28.0, math.log10((ebay_count or 0) + 1) * 7)
-    return round(trends_part + ebay_part, 1)
+def calculate_score(trends_score, market_count, country_boost=0):
+    search_part = (trends_score or 0) * 0.58
+    market_score = min(100.0, math.log10((market_count or 0) + 1) * 28)
+    market_part = market_score * 0.24
+    return round(min(100.0, search_part + market_part + country_boost), 1)
 
 
 def upsert_supabase(rows):
@@ -387,6 +395,7 @@ def main():
     parser.add_argument("--limit", type=int, default=10, help="Maximum products to collect")
     parser.add_argument("--discover", action="store_true", help="Discover current trend candidates first")
     parser.add_argument("--trends", action="store_true", help="Enable Google Trends via trendspyg")
+    parser.add_argument("--wiki", action="store_true", help="Enable Wikipedia pageviews as the daily search-interest proxy")
     parser.add_argument("--trends-delay", type=int, default=65, help="Seconds between Trends calls")
     parser.add_argument("--factors", action="store_true", help="Enable Gemini factor candidates")
     parser.add_argument("--supabase", action="store_true", help="Upsert rows to Supabase")
@@ -475,6 +484,23 @@ def main():
         accepted_count = sum(1 for c in discovered_candidates if c["status"] == "accepted")
         print(f"Candidates: {len(discovered_candidates)} merged, {accepted_count} accepted")
 
+    country_boosts = {}
+    for candidate in discovered_candidates:
+        product_id = candidate.get("product_id")
+        country_code = candidate.get("country")
+        if not product_id or not country_code:
+            continue
+        boost = 0
+        signal = candidate.get("signal") or ""
+        rank_match = __import__("re").search(r"rank\s+(\d+)", signal)
+        rank = int(rank_match.group(1)) if rank_match else 20
+        if "Google Trends RSS" in (candidate.get("sources") or []):
+            boost = max(boost, max(4, 19 - rank))
+        if "Wikipedia Pageviews" in (candidate.get("sources") or []):
+            boost = max(boost, max(2, 13 - rank // 2))
+        key = (product_id, country_code)
+        country_boosts[key] = max(country_boosts.get(key, 0), boost)
+
     print("Fetching AniList...")
     anilist = {}
     for product in products:
@@ -499,6 +525,50 @@ def main():
     else:
         print("Google Trends: skipped (add --trends to enable)")
 
+    wiki_views = {}
+    wiki_scores = {}
+    if args.wiki:
+        from sources import fetch_wikipedia_views
+
+        print("Fetching Wikipedia pageviews...")
+        wiki_views, wiki_fallback_keys = fetch_wikipedia_views(products, countries)
+        for country in countries:
+            country_views = [
+                wiki_views.get((product["id"], country["code"]), 0) for product in products
+            ]
+            max_views = max(country_views, default=0)
+            for product in products:
+                views = wiki_views.get((product["id"], country["code"]))
+                if views is not None and max_views > 0:
+                    score = 100 * math.log10(views + 1) / math.log10(max_views + 1)
+                    if (product["id"], country["code"]) in wiki_fallback_keys:
+                        score *= 0.35
+                    wiki_scores[(product["id"], country["code"])] = round(score, 1)
+        print(f"Wikipedia pageviews: {len(wiki_views)} rows")
+
+    market_counts = {}
+    try:
+        from sources import fetch_etsy_count, fetch_rakuten_count, fetch_yahoo_shopping_count
+
+        for product in products:
+            keyword = product.get("ebay_keyword") or product.get("name_en") or product["id"]
+            jp_keyword = product.get("name_ja") or keyword
+            counts = {}
+            for name, fetcher, query in [
+                ("etsy_count", fetch_etsy_count, keyword),
+                ("rakuten_count", fetch_rakuten_count, jp_keyword),
+                ("yahoo_count", fetch_yahoo_shopping_count, jp_keyword),
+            ]:
+                try:
+                    result = fetcher(query)
+                    counts[name] = result.get("count") if result else None
+                except Exception as error:
+                    print(f"{name} skipped for {product['id']}: {error}", file=sys.stderr)
+                    counts[name] = None
+            market_counts[product["id"]] = counts
+    except Exception as error:
+        print(f"Market sources skipped: {error}", file=sys.stderr)
+
     rows = []
     for country in countries:
         for product in products:
@@ -510,6 +580,8 @@ def main():
                     print(f"eBay skipped for {product['id']} {country['code']}: {error}", file=sys.stderr)
 
             trends_score = trends_scores.get((product["id"], country["code"]))
+            if trends_score is None:
+                trends_score = wiki_scores.get((product["id"], country["code"]))
             rows.append(
                 {
                     "product_id": product["id"],
@@ -518,13 +590,31 @@ def main():
                     "trends_score": trends_score,
                     "ebay_count": ebay["ebay_count"],
                     "ebay_median_price": ebay["ebay_median_price"],
-                    "etsy_count": None,
-                    "rakuten_count": None,
-                    "yahoo_count": None,
+                    "etsy_count": market_counts.get(product["id"], {}).get("etsy_count"),
+                    "rakuten_count": market_counts.get(product["id"], {}).get("rakuten_count") if country["code"] == "JP" else None,
+                    "yahoo_count": market_counts.get(product["id"], {}).get("yahoo_count") if country["code"] == "JP" else None,
                     "review_growth": None,
                     "favorite_count": None,
+                    "wiki_views": wiki_views.get((product["id"], country["code"])),
                     "history": [],
-                    "score": calculate_score(trends_score, ebay["ebay_count"]),
+                    "country_boost": country_boosts.get((product["id"], country["code"]), 0),
+                    "score": calculate_score(
+                        trends_score,
+                        max(
+                            [
+                                value
+                                for value in [
+                                    ebay["ebay_count"],
+                                    market_counts.get(product["id"], {}).get("etsy_count"),
+                                    market_counts.get(product["id"], {}).get("rakuten_count") if country["code"] == "JP" else None,
+                                    market_counts.get(product["id"], {}).get("yahoo_count") if country["code"] == "JP" else None,
+                                ]
+                                if value is not None
+                            ],
+                            default=None,
+                        ),
+                        country_boosts.get((product["id"], country["code"]), 0),
+                    ),
                     "factor_text": "",
                 }
             )
@@ -542,7 +632,10 @@ def main():
         "anilist": anilist,
     }
 
-    usable_rows = [row for row in rows if row["trends_score"] is not None or row["ebay_count"] is not None]
+    usable_rows = [
+        row for row in rows
+        if row["trends_score"] is not None or row["ebay_count"] is not None or row.get("wiki_views") is not None
+    ]
     if not usable_rows:
         print("No usable metrics collected; keeping the previous snapshot.", file=sys.stderr)
         if args.postgres:

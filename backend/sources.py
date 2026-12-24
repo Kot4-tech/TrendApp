@@ -248,3 +248,91 @@ def fetch_yahoo_shopping_count(keyword):
     })
     result = request_json(f"https://shopping.yahooapis.jp/ShoppingWebService/V3/itemSearch?{query}")
     return {"source": "Yahoo!ショッピング", "keyword": keyword, "count": result.get("totalResultsAvailable")}
+
+
+WIKIPEDIA_PROJECTS = {
+    "US": "en.wikipedia", "GB": "en.wikipedia", "DE": "de.wikipedia",
+    "FR": "fr.wikipedia", "IT": "it.wikipedia", "ES": "es.wikipedia",
+    "CA": "en.wikipedia", "AU": "en.wikipedia", "NL": "nl.wikipedia",
+    "PL": "pl.wikipedia", "SG": "en.wikipedia", "HK": "zh.wikipedia",
+    "KR": "ko.wikipedia", "TW": "zh.wikipedia", "TH": "th.wikipedia",
+    "ID": "id.wikipedia", "PH": "en.wikipedia", "BR": "pt.wikipedia",
+    "MX": "es.wikipedia", "JP": "ja.wikipedia",
+}
+
+
+
+def _wikipedia_views_for_title(project, title, target):
+    article = urllib.parse.quote(title.replace(" ", "_"), safe="")
+    url = (
+        "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/"
+        f"{project}/all-access/all-agents/{article}/daily/{target:%Y%m%d}/{target:%Y%m%d}"
+    )
+    try:
+        result = request_json(url, headers={"User-Agent": "TrendWatcher/0.1 (student project)"}, timeout=20)
+    except Exception:
+        return None
+    items = result.get("items") or []
+    return int(items[0].get("views") or 0) if items else None
+
+
+def _wikipedia_resolve_title(project, title):
+    query = urllib.parse.urlencode({
+        "action": "opensearch",
+        "search": title,
+        "limit": 1,
+        "namespace": 0,
+        "format": "json",
+    })
+    try:
+        result = request_json(
+            f"https://{project}.org/w/api.php?{query}",
+            headers={"User-Agent": "TrendWatcher/0.1 (student project)"},
+            timeout=20,
+        )
+    except Exception:
+        return None
+    if isinstance(result, list) and len(result) > 1 and result[1]:
+        return result[1][0]
+    return None
+
+
+def fetch_wikipedia_views(products, countries):
+    """Return {(product_id, country): views} from Wikimedia Pageviews.
+
+    Wikipedia projects are language-based, so this is a country proxy rather
+    than exact in-country traffic. It is stable and key-free, unlike Google
+    Trends Explore. Missing local-language articles fall back to English
+    Wikipedia so every country still gets a comparable signal.
+    """
+    target = date.today() - timedelta(days=2)
+    views = {}
+    fallback_keys = set()
+    english_cache = {}
+    for country in countries:
+        project = WIKIPEDIA_PROJECTS.get(country["code"], "en.wikipedia")
+        for product in products:
+            title = product.get("name_ja") if country["code"] == "JP" else product.get("name_en")
+            title = (title or product.get("name_en") or product.get("name_ja") or "").strip()
+            if not title:
+                continue
+            value = _wikipedia_views_for_title(project, title, target)
+            if value is None:
+                resolved = _wikipedia_resolve_title(project, title)
+                if resolved and resolved != title:
+                    value = _wikipedia_views_for_title(project, resolved, target)
+            if value is None and project != "en.wikipedia":
+                english_title = (product.get("name_en") or title).strip()
+                if english_title not in english_cache:
+                    english_value = _wikipedia_views_for_title("en.wikipedia", english_title, target)
+                    if english_value is None:
+                        resolved = _wikipedia_resolve_title("en.wikipedia", english_title)
+                        if resolved and resolved != english_title:
+                            english_value = _wikipedia_views_for_title("en.wikipedia", resolved, target)
+                    english_cache[english_title] = english_value
+                value = english_cache[english_title]
+                if value is not None:
+                    fallback_keys.add((product["id"], country["code"]))
+            if value is not None:
+                views[(product["id"], country["code"])] = value
+    return views, fallback_keys

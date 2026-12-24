@@ -50,6 +50,7 @@ CREATE TABLE IF NOT EXISTS daily_metrics (
     ebay_median_price  numeric(14,2),
     review_growth      integer,
     favorite_count     integer,
+    wiki_views         integer,
     score              numeric(10,4),
     collected_at       timestamptz NOT NULL DEFAULT now(),
     CONSTRAINT daily_metrics_trends_score CHECK (trends_score IS NULL OR trends_score >= 0),
@@ -124,3 +125,5 @@ CREATE INDEX IF NOT EXISTS collection_runs_run_date_idx
     ON collection_runs (run_date DESC, started_at DESC);
 
 COMMIT;
+
+ALTER TABLE daily_metrics ADD COLUMN IF NOT EXISTS wiki_views integer;

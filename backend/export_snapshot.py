@@ -58,6 +58,7 @@ def build_snapshot(connection, ranking_date=None):
                 m.ebay_median_price,
                 m.review_growth,
                 m.favorite_count,
+                m.wiki_views,
                 r.score
             FROM rankings r
             LEFT JOIN daily_metrics m
