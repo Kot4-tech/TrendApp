@@ -389,6 +389,7 @@ def main():
     parser.add_argument("--trends-delay", type=int, default=65, help="Seconds between Trends calls")
     parser.add_argument("--factors", action="store_true", help="Enable Gemini factor candidates")
     parser.add_argument("--supabase", action="store_true", help="Upsert rows to Supabase")
+    parser.add_argument("--postgres", action="store_true", help="Save rows to the home PostgreSQL database")
     parser.add_argument("--output", default=str(OUTPUT_PATH), help="Output JSON path")
     args = parser.parse_args()
 
@@ -523,7 +524,25 @@ def main():
     usable_rows = [row for row in rows if row["trends_score"] is not None or row["ebay_count"] is not None]
     if not usable_rows:
         print("No usable metrics collected; keeping the previous snapshot.", file=sys.stderr)
+        if args.postgres:
+            from db import save_collection
+
+            result = save_collection(
+                products,
+                [],
+                discovered_candidates,
+                factors,
+                today,
+                error_summary="No usable metrics collected",
+            )
+            print(f"PostgreSQL run recorded: {result}")
         return
+
+    if args.postgres:
+        from db import save_collection
+
+        result = save_collection(products, usable_rows, discovered_candidates, factors, today)
+        print(f"PostgreSQL save: {result}")
 
     output_path = Path(args.output)
     output_path.parent.mkdir(parents=True, exist_ok=True)

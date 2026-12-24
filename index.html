@@ -2911,7 +2911,7 @@ function trendChart(row) {
   const values = trendHistory(row);
   const w=560,h=180,pad=28;
   const points = values.map((v,i)=>{
-    const x=pad+i*(w-pad*2)/(values.length-1);
+    const x=values.length===1 ? w/2 : pad+i*(w-pad*2)/(values.length-1);
     const y=h-pad-(v/100)*(h-pad*2);
     return `${x.toFixed(1)},${y.toFixed(1)}`;
   }).join(' ');
@@ -2933,7 +2933,7 @@ function trendChart(row) {
       <text x="${pad}" y="${h-6}" fill="#667085" font-size="11">14日前</text>
       <text x="${w-pad}" y="${h-6}" fill="#667085" font-size="11" text-anchor="end">今日</text>
     </svg>
-    <div class="chart-note">サンプル履歴です。実データでは日次スナップショットから描画します。</div>
+    <div class="chart-note">${data.mode==="sample" ? "サンプル履歴です。" : `実データ履歴 ${values.length}日分です。`}</div>
   `;
 }
 
