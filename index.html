@@ -2963,18 +2963,9 @@ function renderDetail() {
     <div class="section">
       <h3>出品数（サービス別）</h3>
       <div class="metrics">
-        ${marketServices(selectedCountry).map((service) => `<div class="metric"><span>${service.label}</span><strong>${service.key ? (row[service.key]?.toLocaleString() ?? "未取得") : "無料APIなし"}</strong></div>`).join("")}
+        ${marketServices(selectedCountry).filter((service) => service.key && row[service.key] != null).map((service) => `<div class="metric"><span>${service.label}</span><strong>${row[service.key].toLocaleString()}</strong></div>`).join("") || `<div class="empty">この国で取得できる市場データはまだありません。</div>`}
       </div>
       <p class="detail-sub">国ごとに使える無料マーケットが違うため、表示サービスも国別に切り替えます。</p>
-    </div>
-    <div class="section">
-      <h3>購入の強さ（推定）</h3>
-      <div class="metrics">
-        <div class="metric"><span>購入率</span><strong>取得不可</strong></div>
-        <div class="metric"><span>レビュー増加</span><strong>${row.review_growth ?? "未取得"}</strong></div>
-        <div class="metric"><span>お気に入り</span><strong>${row.favorite_count?.toLocaleString() ?? "未取得"}</strong></div>
-      </div>
-      <p class="detail-sub">無料公式APIでは購入率そのものは取れないため、レビュー増加・お気に入り・出品数の変化で推定します。</p>
     </div>
     <div class="section">
       <h3>トレンド傾向</h3>
