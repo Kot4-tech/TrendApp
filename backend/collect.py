@@ -19,6 +19,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timezone
 from pathlib import Path
 
@@ -506,14 +507,19 @@ def main():
 
     print("Fetching AniList...")
     anilist = {}
-    for product in products:
+
+    def _anilist_one(product):
         try:
-            value = fetch_anilist(product)
-            if value:
-                anilist[product["id"]] = value
-                print(f"  AniList OK: {product['id']}")
+            return product["id"], fetch_anilist(product)
         except Exception as error:
             print(f"  AniList skipped for {product['id']}: {error}", file=sys.stderr)
+            return product["id"], None
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        for product_id, value in pool.map(_anilist_one, products):
+            if value:
+                anilist[product_id] = value
+    print(f"  AniList OK: {len(anilist)} products")
 
     token = None
     try:
@@ -582,15 +588,28 @@ def main():
     except Exception as error:
         print(f"Market sources skipped: {error}", file=sys.stderr)
 
+    ebay_results = {}
+    if token:
+        def _ebay_one(pair):
+            product, country = pair
+            try:
+                return (product["id"], country["code"]), fetch_ebay(token, product, country["code"])
+            except Exception as error:
+                print(f"eBay skipped for {product['id']} {country['code']}: {error}", file=sys.stderr)
+                return (product["id"], country["code"]), {"ebay_count": None, "ebay_median_price": None}
+
+        pairs = [(product, country) for country in countries for product in products]
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            ebay_results = dict(pool.map(_ebay_one, pairs))
+        print(f"eBay: {len(ebay_results)} country-product pairs")
+
     rows = []
     for country in countries:
         for product in products:
-            ebay = {"ebay_count": None, "ebay_median_price": None}
-            if token:
-                try:
-                    ebay = fetch_ebay(token, product, country["code"])
-                except Exception as error:
-                    print(f"eBay skipped for {product['id']} {country['code']}: {error}", file=sys.stderr)
+            ebay = ebay_results.get(
+                (product["id"], country["code"]),
+                {"ebay_count": None, "ebay_median_price": None},
+            )
 
             trends_score = trends_scores.get((product["id"], country["code"]))
             if trends_score is None:

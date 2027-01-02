@@ -347,47 +347,63 @@ def fetch_wikipedia_views(products, countries):
                 links = {}
             langlinks_cache[english_title] = links
         return langlinks_cache[english_title].get(lang)
-    for country in countries:
-        project = WIKIPEDIA_PROJECTS.get(country["code"], "en.wikipedia")
-        for product in products:
-            title_overrides = {
-                "pokemon-cards": {"JP": "ポケモンカードゲーム", "EN": "Pokémon Trading Card Game"},
-                "one-piece": {"JP": "ONE PIECE", "EN": "One Piece"},
-            }
-            override = title_overrides.get(product["id"], {})
-            title = override.get("JP" if country["code"] == "JP" else "EN") or (
-                product.get("name_ja") if country["code"] == "JP" else product.get("name_en")
-            )
-            title = (title or product.get("name_en") or product.get("name_ja") or "").strip()
-            if not title:
-                continue
-            # Prefer the exact local-language title (e.g. Korean/Thai
-            # Chiikawa) so ID/KR/TH/TW measure local interest instead of
-            # falling back to English views.
-            exact_local = local_title(product, project)
-            if exact_local:
-                title = exact_local
-            value = _wikipedia_views_for_title(project, title, target)
-            if value is None or value < 50:
-                resolved = _wikipedia_resolve_title(project, title)
-                if resolved and resolved != title:
-                    resolved_value = _wikipedia_views_for_title(project, resolved, target)
+    # Pre-warm shared caches sequentially, then fetch pageviews in
+    # parallel: 40 products x 20 countries sequentially took minutes.
+    for product in products:
+        for project in set(WIKIPEDIA_PROJECTS.values()):
+            local_title(product, project)
+        english_title = (product.get("name_en") or "").strip()
+        if english_title and english_title not in english_cache:
+            english_value = _wikipedia_views_for_title("en.wikipedia", english_title, target)
+            if english_value is None or english_value < 50:
+                resolved = _wikipedia_resolve_title("en.wikipedia", english_title)
+                if resolved and resolved != english_title:
+                    resolved_value = _wikipedia_views_for_title("en.wikipedia", resolved, target)
                     if resolved_value is not None:
-                        value = max(value or 0, resolved_value)
-            if value is None and project != "en.wikipedia":
-                english_title = (product.get("name_en") or title).strip()
-                if english_title not in english_cache:
-                    english_value = _wikipedia_views_for_title("en.wikipedia", english_title, target)
-                    if english_value is None or english_value < 50:
-                        resolved = _wikipedia_resolve_title("en.wikipedia", english_title)
-                        if resolved and resolved != english_title:
-                            resolved_value = _wikipedia_views_for_title("en.wikipedia", resolved, target)
-                            if resolved_value is not None:
-                                english_value = max(english_value or 0, resolved_value)
-                    english_cache[english_title] = english_value
-                value = english_cache[english_title]
-                if value is not None:
-                    fallback_keys.add((product["id"], country["code"]))
-            if value is not None:
-                views[(product["id"], country["code"])] = value
+                        english_value = max(english_value or 0, resolved_value)
+            english_cache[english_title] = english_value
+
+    def fetch_one(pair):
+        country, product = pair
+        project = WIKIPEDIA_PROJECTS.get(country["code"], "en.wikipedia")
+        title_overrides = {
+            "pokemon-cards": {"JP": "ポケモンカードゲーム", "EN": "Pokémon Trading Card Game"},
+            "one-piece": {"JP": "ONE PIECE", "EN": "One Piece"},
+        }
+        override = title_overrides.get(product["id"], {})
+        title = override.get("JP" if country["code"] == "JP" else "EN") or (
+            product.get("name_ja") if country["code"] == "JP" else product.get("name_en")
+        )
+        title = (title or product.get("name_en") or product.get("name_ja") or "").strip()
+        if not title:
+            return None
+        exact_local = local_title(product, project)
+        if exact_local:
+            title = exact_local
+        value = _wikipedia_views_for_title(project, title, target)
+        if value is None or value < 50:
+            resolved = _wikipedia_resolve_title(project, title)
+            if resolved and resolved != title:
+                resolved_value = _wikipedia_views_for_title(project, resolved, target)
+                if resolved_value is not None:
+                    value = max(value or 0, resolved_value)
+        is_fallback = False
+        if value is None and project != "en.wikipedia":
+            english_title = (product.get("name_en") or title).strip()
+            value = english_cache.get(english_title)
+            is_fallback = value is not None
+        if value is None:
+            return None
+        return (product["id"], country["code"]), value, is_fallback
+
+    from concurrent.futures import ThreadPoolExecutor
+
+    pairs = [(country, product) for country in countries for product in products]
+    with ThreadPoolExecutor(max_workers=10) as pool:
+        for result in pool.map(fetch_one, pairs):
+            if result:
+                key, value, is_fallback = result
+                views[key] = value
+                if is_fallback:
+                    fallback_keys.add(key)
     return views, fallback_keys
