@@ -2899,7 +2899,7 @@ function renderRanking() {
   const isWorld = selectedCountry === "WORLD";
   const country = data.countries.find((c) => c.code === selectedCountry);
   $("rankingTitle").textContent = isWorld ? "世界全体ランキング" : `${country.name_ja}ランキング`;
-  $("rankingSub").textContent = isWorld ? "日本を除く19カ国の平均スコア順" : "毎朝自動取得し、品質ゲートを通った候補だけ表示";
+  $("rankingSub").textContent = isWorld ? "日本を除く19カ国での勢い順" : "毎朝自動取得し、品質ゲートを通った候補だけ表示";
   const rows = currentRows();
   $("rankingList").innerHTML = rows.map((row, index) => {
     const product = productById[row.product_id];
@@ -2909,9 +2909,9 @@ function renderRanking() {
           <span class="rank-no">${index + 1}</span>
           <span>
             <span class="rank-name">${esc(product.name_ja)}</span>
-            <span class="rank-sub">${esc(product.name_en)} ・ ${decision(row.score)}${row.country_count ? ` ・ ${row.country_count}カ国でランクイン` : ""}</span>
+            <span class="rank-sub">${esc(product.name_en)}${row.country_count ? ` ・ ${row.country_count}カ国でランクイン` : ""}</span>
           </span>
-          <span class="score">${row.score}<small>score</small></span>
+          <span class="decision">${decision(row.score)}</span>
         </button>
       </li>
     `;
@@ -2988,9 +2988,9 @@ function renderDetail() {
     </div>
     <div class="tags">${product.tags.map((tag) => `<span class="tag">${esc(tag)}</span>`).join("")}</div>
     <div class="metrics">
-      <div class="metric"><span>総合スコア</span><strong>${row.score}</strong></div>
-      <div class="metric"><span>検索関心</span><strong>${row.trends_score ?? "-"}</strong></div>
-      <div class="metric"><span>市場スコア</span><strong>${Math.min(100, Math.round(Math.log10((row.ebay_count || 0) + 1) * 28))}</strong></div>
+      <div class="metric"><span>判定</span><strong>${decision(row.score)}</strong></div>
+      <div class="metric"><span>Wikipedia閲覧数/日</span><strong>${row.wiki_views ? row.wiki_views.toLocaleString() : "-"}</strong></div>
+      <div class="metric"><span>eBay出品数</span><strong>${row.ebay_count ? row.ebay_count.toLocaleString() : "-"}</strong></div>
     </div>
     <div class="section">
       <h3>出品数（サービス別）</h3>
