@@ -2829,10 +2829,13 @@ function worldRows() {
       return vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null;
     };
     const top = [...rows].sort((a, b) => b.score - a.score).slice(0, 3);
+    // Shrink toward a prior so a product ranked in only one country
+    // cannot top the world ranking on a single high score.
+    const worldScore = (rows.reduce((a, r) => a + r.score, 0) + 40 * 5) / (rows.length + 5);
     return {
       product_id,
       country: "WORLD",
-      score: Math.round(avg("score") * 10) / 10,
+      score: Math.round(worldScore * 10) / 10,
       trends_score: Math.round(avg("trends_score")),
       ebay_count: rows.reduce((a, r) => a + (r.ebay_count || 0), 0) || null,
       country_count: rows.length,
