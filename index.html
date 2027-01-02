@@ -2803,7 +2803,7 @@ window.TRENDSCOPE_SAMPLE = {
 
 let data = window.TRENDSCOPE_SAMPLE;
 const DATA_URL = "data/snapshot.json";
-let selectedCountry = "US";
+let selectedCountry = "WORLD";
 let selectedProductId = null;
 
 const $ = (id) => document.getElementById(id);
@@ -2815,6 +2815,35 @@ function rowsForCountry(code) {
     .filter((row) => row.country === code)
     .sort((a, b) => b.score - a.score)
     .slice(0, 10);
+}
+
+function worldRows() {
+  const byProduct = {};
+  for (const row of data.rows) {
+    if (row.country === "JP") continue;
+    (byProduct[row.product_id] ||= []).push(row);
+  }
+  return Object.entries(byProduct).map(([product_id, rows]) => {
+    const avg = (key) => {
+      const vals = rows.map((r) => r[key]).filter((v) => v != null);
+      return vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null;
+    };
+    const top = [...rows].sort((a, b) => b.score - a.score).slice(0, 3);
+    return {
+      product_id,
+      country: "WORLD",
+      score: Math.round(avg("score") * 10) / 10,
+      trends_score: Math.round(avg("trends_score")),
+      ebay_count: rows.reduce((a, r) => a + (r.ebay_count || 0), 0) || null,
+      country_count: rows.length,
+      top_countries: top.map((r) => r.country),
+      history: [],
+    };
+  }).sort((a, b) => b.score - a.score).slice(0, 10);
+}
+
+function currentRows() {
+  return selectedCountry === "WORLD" ? worldRows() : rowsForCountry(selectedCountry);
 }
 
 function marketServices(country) {
@@ -2848,7 +2877,8 @@ function decision(score) {
 }
 
 function renderTabs() {
-  $("countryTabs").innerHTML = data.countries.map((country) => `
+  const tabs = [{code:"WORLD", name_ja:"世界全体"}, ...data.countries];
+  $("countryTabs").innerHTML = tabs.map((country) => `
     <button type="button" data-country="${country.code}" class="${country.code === selectedCountry ? "active" : ""}">
       ${esc(country.name_ja)}
     </button>
@@ -2856,17 +2886,18 @@ function renderTabs() {
   document.querySelectorAll("[data-country]").forEach((button) => {
     button.addEventListener("click", () => {
       selectedCountry = button.dataset.country;
-      selectedProductId = rowsForCountry(selectedCountry)[0]?.product_id || null;
+      selectedProductId = currentRows()[0]?.product_id || null;
       render();
     });
   });
 }
 
 function renderRanking() {
+  const isWorld = selectedCountry === "WORLD";
   const country = data.countries.find((c) => c.code === selectedCountry);
-  $("rankingTitle").textContent = `${country.name_ja}ランキング`;
-  $("rankingSub").textContent = "毎朝自動取得し、品質ゲートを通った候補だけ表示";
-  const rows = rowsForCountry(selectedCountry);
+  $("rankingTitle").textContent = isWorld ? "世界全体ランキング" : `${country.name_ja}ランキング`;
+  $("rankingSub").textContent = isWorld ? "日本を除く19カ国の平均スコア順" : "毎朝自動取得し、品質ゲートを通った候補だけ表示";
+  const rows = currentRows();
   $("rankingList").innerHTML = rows.map((row, index) => {
     const product = productById[row.product_id];
     return `
@@ -2875,7 +2906,7 @@ function renderRanking() {
           <span class="rank-no">${index + 1}</span>
           <span>
             <span class="rank-name">${esc(product.name_ja)}</span>
-            <span class="rank-sub">${esc(product.name_en)} ・ ${decision(row.score)}</span>
+            <span class="rank-sub">${esc(product.name_en)} ・ ${decision(row.score)}${row.country_count ? ` ・ ${row.country_count}カ国でランクイン` : ""}</span>
           </span>
           <span class="score">${row.score}<small>score</small></span>
         </button>
@@ -2936,7 +2967,7 @@ function trendChart(row) {
 }
 
 function renderDetail() {
-  const row = rowsForCountry(selectedCountry).find((item) => item.product_id === selectedProductId) || rowsForCountry(selectedCountry)[0];
+  const row = currentRows().find((item) => item.product_id === selectedProductId) || currentRows()[0];
   if (!row) {
     $("detail").innerHTML = `<div class="empty">表示できる候補がありません。</div>`;
     return;
@@ -2948,7 +2979,7 @@ function renderDetail() {
     <div class="detail-title">
       <div>
         <h2>${esc(product.name_ja)}</h2>
-        <p class="detail-sub">${esc(product.name_en)} ・ ${esc(data.countries.find((c) => c.code === selectedCountry).name_ja)}</p>
+        <p class="detail-sub">${esc(product.name_en)} ・ ${selectedCountry === "WORLD" ? "世界全体（日本除く）" : esc(data.countries.find((c) => c.code === selectedCountry).name_ja)}</p>
       </div>
       <span class="decision">${decision(row.score)}</span>
     </div>
@@ -2961,7 +2992,9 @@ function renderDetail() {
     <div class="section">
       <h3>出品数（サービス別）</h3>
       <div class="metrics">
-        ${marketServices(selectedCountry).filter((service) => service.key && row[service.key] != null).map((service) => `<div class="metric"><span>${service.label}</span><strong>${row[service.key].toLocaleString()}</strong></div>`).join("") || `<div class="empty">この国で取得できる市場データはまだありません。</div>`}
+        ${selectedCountry === "WORLD"
+          ? `<div class="metric"><span>ランクイン国数</span><strong>${row.country_count}カ国</strong></div><div class="metric"><span>強い国 TOP3</span><strong>${row.top_countries.join(" / ")}</strong></div><div class="metric"><span>eBay出品数合計</span><strong>${row.ebay_count ? row.ebay_count.toLocaleString() : "-"}</strong></div>`
+          : marketServices(selectedCountry).filter((service) => service.key && row[service.key] != null).map((service) => `<div class="metric"><span>${service.label}</span><strong>${row[service.key].toLocaleString()}</strong></div>`).join("") || `<div class="empty">この国で取得できる市場データはまだありません。</div>`}
       </div>
       <p class="detail-sub">国ごとに使える無料マーケットが違うため、表示サービスも国別に切り替えます。</p>
     </div>
@@ -3012,7 +3045,7 @@ async function init() {
   productById = Object.fromEntries(data.products.map((p) => [p.id, p]));
   $("updatedAt").textContent = `${data.date} 更新${data.mode === "sample" ? "（サンプル）" : ""}`;
   $("modeBadge").textContent = data.mode === "sample" ? "サンプル" : "実データ";
-  selectedProductId = rowsForCountry(selectedCountry)[0]?.product_id || null;
+  selectedProductId = currentRows()[0]?.product_id || null;
   render();
 }
 init();
