@@ -536,16 +536,35 @@ def main():
         print("Fetching Wikipedia pageviews...")
         wiki_views, wiki_fallback_keys = fetch_wikipedia_views(products, countries)
         for country in countries:
-            country_views = [
-                wiki_views.get((product["id"], country["code"]), 0) for product in products
+            # Normalize local-language views against the local maximum only.
+            # English fallback views are far larger in absolute terms, so
+            # including them in the maximum crushes every local score and
+            # makes non-English countries copy the English ranking.
+            local_views = [
+                wiki_views.get((product["id"], country["code"]), 0)
+                for product in products
+                if (product["id"], country["code"]) not in wiki_fallback_keys
             ]
-            max_views = max(country_views, default=0)
+            fallback_views = [
+                wiki_views.get((product["id"], country["code"]), 0)
+                for product in products
+                if (product["id"], country["code"]) in wiki_fallback_keys
+            ]
+            max_local = max(local_views, default=0)
+            max_fallback = max(fallback_views, default=0)
             for product in products:
                 views = wiki_views.get((product["id"], country["code"]))
-                if views is not None and max_views > 0:
-                    score = 100 * math.log10(views + 1) / math.log10(max_views + 1)
-                    if (product["id"], country["code"]) in wiki_fallback_keys:
-                        score *= 0.35
+                if views is None:
+                    continue
+                if (product["id"], country["code"]) in wiki_fallback_keys:
+                    # No local article: weak evidence of local interest.
+                    # Cap at 35 so fallback-only products cannot outrank
+                    # products with real local-language attention.
+                    if max_fallback > 0:
+                        score = 35 * math.log10(views + 1) / math.log10(max_fallback + 1)
+                        wiki_scores[(product["id"], country["code"])] = round(score, 1)
+                elif max_local > 0:
+                    score = 100 * math.log10(views + 1) / math.log10(max_local + 1)
                     wiki_scores[(product["id"], country["code"])] = round(score, 1)
         print(f"Wikipedia pageviews: {len(wiki_views)} rows")
 
@@ -655,10 +674,13 @@ def main():
         else:
             market_score = 0
         row["market_score"] = round(market_score, 1)
-        row["score"] = round(
-            min(100.0, (row.get("trends_score") or 0) * 0.58 + market_score * 0.24 + row.get("country_boost", 0)),
-            1,
-        )
+        raw_score = (row.get("trends_score") or 0) * 0.58 + market_score * 0.24 + row.get("country_boost", 0)
+        if max_count == 0:
+            # No market data for this country (e.g. no eBay/Yahoo coverage):
+            # rescale the remaining components to a 100-point scale so the
+            # decision thresholds stay reachable and comparable.
+            raw_score = raw_score / 0.76
+        row["score"] = round(min(100.0, raw_score), 1)
 
     usable_rows = [
         row for row in rows
