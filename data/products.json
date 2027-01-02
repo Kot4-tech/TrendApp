@@ -103,144 +103,384 @@
   ],
   "products": [
     {
-      "anilist_id": 140842,
-      "anilist_search": "Chiikawa",
-      "ebay_keyword": "chiikawa plush japan",
       "id": "chiikawa",
-      "name_en": "Chiikawa",
       "name_ja": "ちいかわ",
+      "name_en": "Chiikawa",
+      "trends_keyword": "chiikawa",
+      "ebay_keyword": "chiikawa plush japan",
+      "anilist_search": "Chiikawa",
+      "anilist_id": 140842,
       "tags": [
         "キャラクター",
         "ぬいぐるみ",
         "アニメ"
-      ],
-      "trends_keyword": "chiikawa"
+      ]
     },
     {
-      "anilist_id": null,
-      "anilist_search": null,
-      "ebay_keyword": "mofusand plush japan",
-      "id": "mofusand",
-      "name_en": "mofusand",
-      "name_ja": "mofusand",
-      "tags": [
-        "キャラクター",
-        "猫",
-        "雑貨"
-      ],
-      "trends_keyword": "mofusand"
-    },
-    {
-      "anilist_id": null,
-      "anilist_search": null,
-      "ebay_keyword": "monchhichi plush japan",
-      "id": "monchhichi",
-      "name_en": "Monchhichi",
-      "name_ja": "モンチッチ",
-      "tags": [
-        "キャラクター",
-        "ぬいぐるみ",
-        "レトロ"
-      ],
-      "trends_keyword": "monchhichi"
-    },
-    {
-      "anilist_id": null,
-      "anilist_search": null,
-      "ebay_keyword": "sonny angel hippers japan",
-      "id": "sonny-angel",
-      "name_en": "Sonny Angel",
-      "name_ja": "Sonny Angel",
-      "tags": [
-        "フィギュア",
-        "ブラインドボックス",
-        "雑貨"
-      ],
-      "trends_keyword": "sonny angel hippers"
-    },
-    {
-      "anilist_id": null,
-      "anilist_search": null,
-      "ebay_keyword": "tamagotchi japan limited",
-      "id": "tamagotchi",
-      "name_en": "Tamagotchi",
-      "name_ja": "たまごっち",
-      "tags": [
-        "玩具",
-        "電子ペット",
-        "レトロ"
-      ],
-      "trends_keyword": "tamagotchi"
-    },
-    {
-      "anilist_id": null,
-      "anilist_search": "Crayon Shin-chan",
-      "ebay_keyword": "crayon shin chan plush japan",
       "id": "crayon-shinchan",
-      "name_en": "Crayon Shin-chan",
       "name_ja": "クレヨンしんちゃん",
+      "name_en": "Crayon Shin-chan",
+      "trends_keyword": "crayon shin chan",
+      "ebay_keyword": "crayon shin chan plush japan",
+      "anilist_search": "Crayon Shin-chan",
+      "anilist_id": null,
       "tags": [
         "アニメ",
         "キャラクター",
         "雑貨"
-      ],
-      "trends_keyword": "crayon shin chan"
+      ]
     },
     {
-      "anilist_id": null,
-      "anilist_search": null,
-      "ebay_keyword": "pompompurin plush japan",
-      "id": "pompompurin",
-      "name_en": "Pompompurin",
-      "name_ja": "ポムポムプリン",
-      "tags": [
-        "サンリオ",
-        "キャラクター",
-        "ぬいぐるみ"
-      ],
-      "trends_keyword": "pompompurin"
-    },
-    {
-      "anilist_id": null,
-      "anilist_search": null,
-      "ebay_keyword": "hello kitty japan limited plush",
-      "id": "hello-kitty",
-      "name_en": "Hello Kitty",
-      "name_ja": "ハローキティ",
-      "tags": [
-        "サンリオ",
-        "キャラクター",
-        "日本限定"
-      ],
-      "trends_keyword": "hello kitty japan limited"
-    },
-    {
-      "anilist_id": null,
-      "anilist_search": "Mobile Suit Gundam",
-      "ebay_keyword": "gunpla limited japan model kit",
       "id": "gunpla",
-      "name_en": "Gunpla",
       "name_ja": "ガンプラ",
+      "name_en": "Gunpla",
+      "trends_keyword": "gunpla",
+      "ebay_keyword": "gunpla limited japan model kit",
+      "anilist_search": "Mobile Suit Gundam",
+      "anilist_id": null,
       "tags": [
         "ホビー",
         "プラモデル",
         "アニメ"
-      ],
-      "trends_keyword": "gunpla"
+      ]
     },
     {
+      "id": "hello-kitty",
+      "name_ja": "ハローキティ",
+      "name_en": "Hello Kitty",
+      "trends_keyword": "hello kitty japan limited",
+      "ebay_keyword": "hello kitty japan limited plush",
+      "anilist_search": null,
       "anilist_id": null,
-      "anilist_search": "Pokemon",
-      "ebay_keyword": "japanese pokemon cards booster box",
+      "tags": [
+        "サンリオ",
+        "キャラクター",
+        "日本限定"
+      ]
+    },
+    {
+      "id": "mofusand",
+      "name_ja": "mofusand",
+      "name_en": "mofusand",
+      "trends_keyword": "mofusand",
+      "ebay_keyword": "mofusand plush japan",
+      "anilist_search": null,
+      "anilist_id": null,
+      "tags": [
+        "キャラクター",
+        "猫",
+        "雑貨"
+      ]
+    },
+    {
+      "id": "monchhichi",
+      "name_ja": "モンチッチ",
+      "name_en": "Monchhichi",
+      "trends_keyword": "monchhichi",
+      "ebay_keyword": "monchhichi plush japan",
+      "anilist_search": null,
+      "anilist_id": null,
+      "tags": [
+        "キャラクター",
+        "ぬいぐるみ",
+        "レトロ"
+      ]
+    },
+    {
       "id": "pokemon-cards",
-      "name_en": "Pokemon Cards",
       "name_ja": "ポケモンカード",
+      "name_en": "Pokemon Cards",
+      "trends_keyword": "japanese pokemon cards",
+      "ebay_keyword": "japanese pokemon cards booster box",
+      "anilist_search": "Pokemon",
+      "anilist_id": null,
       "tags": [
         "トレーディングカード",
         "コレクション",
         "ゲーム"
-      ],
-      "trends_keyword": "japanese pokemon cards"
+      ]
+    },
+    {
+      "id": "pompompurin",
+      "name_ja": "ポムポムプリン",
+      "name_en": "Pompompurin",
+      "trends_keyword": "pompompurin",
+      "ebay_keyword": "pompompurin plush japan",
+      "anilist_search": null,
+      "anilist_id": null,
+      "tags": [
+        "サンリオ",
+        "キャラクター",
+        "ぬいぐるみ"
+      ]
+    },
+    {
+      "id": "sonny-angel",
+      "name_ja": "Sonny Angel",
+      "name_en": "Sonny Angel",
+      "trends_keyword": "sonny angel hippers",
+      "ebay_keyword": "sonny angel hippers japan",
+      "anilist_search": null,
+      "anilist_id": null,
+      "tags": [
+        "フィギュア",
+        "ブラインドボックス",
+        "雑貨"
+      ]
+    },
+    {
+      "id": "tamagotchi",
+      "name_ja": "たまごっち",
+      "name_en": "Tamagotchi",
+      "trends_keyword": "tamagotchi",
+      "ebay_keyword": "tamagotchi japan limited",
+      "anilist_search": null,
+      "anilist_id": null,
+      "tags": [
+        "玩具",
+        "電子ペット",
+        "レトロ"
+      ]
+    },
+    {
+      "id": "doraemon",
+      "name_ja": "ドラえもん",
+      "name_en": "Doraemon",
+      "trends_keyword": "doraemon",
+      "ebay_keyword": "doraemon plush japan",
+      "anilist_search": "Doraemon",
+      "anilist_id": null,
+      "tags": [
+        "キャラクター"
+      ]
+    },
+    {
+      "id": "anpanman",
+      "name_ja": "アンパンマン",
+      "name_en": "Anpanman",
+      "trends_keyword": "anpanman",
+      "ebay_keyword": "anpanman plush japan",
+      "anilist_search": "Anpanman",
+      "anilist_id": null,
+      "tags": [
+        "キャラクター"
+      ]
+    },
+    {
+      "id": "sumikko-gurashi",
+      "name_ja": "すみっコぐらし",
+      "name_en": "Sumikko Gurashi",
+      "trends_keyword": "sumikko gurashi",
+      "ebay_keyword": "sumikko gurashi plush japan",
+      "anilist_search": "Sumikko Gurashi",
+      "anilist_id": null,
+      "tags": [
+        "キャラクター"
+      ]
+    },
+    {
+      "id": "rilakkuma",
+      "name_ja": "リラックマ",
+      "name_en": "Rilakkuma",
+      "trends_keyword": "rilakkuma",
+      "ebay_keyword": "rilakkuma plush japan",
+      "anilist_search": "Rilakkuma",
+      "anilist_id": null,
+      "tags": [
+        "キャラクター"
+      ]
+    },
+    {
+      "id": "kirby",
+      "name_ja": "星のカービィ",
+      "name_en": "Kirby",
+      "trends_keyword": "kirby",
+      "ebay_keyword": "kirby plush japan",
+      "anilist_search": "Kirby",
+      "anilist_id": null,
+      "tags": [
+        "キャラクター"
+      ]
+    },
+    {
+      "id": "super-mario",
+      "name_ja": "スーパーマリオ",
+      "name_en": "Super Mario",
+      "trends_keyword": "super mario",
+      "ebay_keyword": "super mario plush japan",
+      "anilist_search": "Super Mario",
+      "anilist_id": null,
+      "tags": [
+        "キャラクター"
+      ]
+    },
+    {
+      "id": "hatsune-miku",
+      "name_ja": "初音ミク",
+      "name_en": "Hatsune Miku",
+      "trends_keyword": "hatsune miku",
+      "ebay_keyword": "hatsune miku figure japan",
+      "anilist_search": "Hatsune Miku",
+      "anilist_id": null,
+      "tags": [
+        "キャラクター"
+      ]
+    },
+    {
+      "id": "totoro",
+      "name_ja": "となりのトトロ",
+      "name_en": "My Neighbor Totoro",
+      "trends_keyword": "my neighbor totoro",
+      "ebay_keyword": "totoro plush japan",
+      "anilist_search": "My Neighbor Totoro",
+      "anilist_id": null,
+      "tags": [
+        "キャラクター"
+      ]
+    },
+    {
+      "id": "demon-slayer",
+      "name_ja": "鬼滅の刃",
+      "name_en": "Demon Slayer",
+      "trends_keyword": "demon slayer",
+      "ebay_keyword": "demon slayer figure japan",
+      "anilist_search": "Demon Slayer",
+      "anilist_id": null,
+      "tags": [
+        "キャラクター"
+      ]
+    },
+    {
+      "id": "jujutsu-kaisen",
+      "name_ja": "呪術廻戦",
+      "name_en": "Jujutsu Kaisen",
+      "trends_keyword": "jujutsu kaisen",
+      "ebay_keyword": "jujutsu kaisen figure japan",
+      "anilist_search": "Jujutsu Kaisen",
+      "anilist_id": null,
+      "tags": [
+        "キャラクター"
+      ]
+    },
+    {
+      "id": "spy-family",
+      "name_ja": "SPY×FAMILY",
+      "name_en": "Spy x Family",
+      "trends_keyword": "spy x family",
+      "ebay_keyword": "spy family figure japan",
+      "anilist_search": "Spy x Family",
+      "anilist_id": null,
+      "tags": [
+        "キャラクター"
+      ]
+    },
+    {
+      "id": "frieren",
+      "name_ja": "葬送のフリーレン",
+      "name_en": "Frieren",
+      "trends_keyword": "frieren",
+      "ebay_keyword": "frieren figure japan",
+      "anilist_search": "Frieren",
+      "anilist_id": null,
+      "tags": [
+        "キャラクター"
+      ]
+    },
+    {
+      "id": "evangelion",
+      "name_ja": "エヴァンゲリオン",
+      "name_en": "Evangelion",
+      "trends_keyword": "evangelion",
+      "ebay_keyword": "evangelion figure japan",
+      "anilist_search": "Evangelion",
+      "anilist_id": null,
+      "tags": [
+        "キャラクター"
+      ]
+    },
+    {
+      "id": "sailor-moon",
+      "name_ja": "セーラームーン",
+      "name_en": "Sailor Moon",
+      "trends_keyword": "sailor moon",
+      "ebay_keyword": "sailor moon figure japan",
+      "anilist_search": "Sailor Moon",
+      "anilist_id": null,
+      "tags": [
+        "キャラクター"
+      ]
+    },
+    {
+      "id": "dragon-ball",
+      "name_ja": "ドラゴンボール",
+      "name_en": "Dragon Ball",
+      "trends_keyword": "dragon ball",
+      "ebay_keyword": "dragon ball figure japan",
+      "anilist_search": "Dragon Ball",
+      "anilist_id": null,
+      "tags": [
+        "キャラクター"
+      ]
+    },
+    {
+      "id": "naruto",
+      "name_ja": "NARUTO",
+      "name_en": "Naruto",
+      "trends_keyword": "naruto",
+      "ebay_keyword": "naruto figure japan",
+      "anilist_search": "Naruto",
+      "anilist_id": null,
+      "tags": [
+        "キャラクター"
+      ]
+    },
+    {
+      "id": "kuromi",
+      "name_ja": "クロミ",
+      "name_en": "Kuromi",
+      "trends_keyword": "kuromi",
+      "ebay_keyword": "kuromi plush japan",
+      "anilist_search": "Kuromi",
+      "anilist_id": null,
+      "tags": [
+        "キャラクター"
+      ]
+    },
+    {
+      "id": "my-melody",
+      "name_ja": "マイメロディ",
+      "name_en": "My Melody",
+      "trends_keyword": "my melody",
+      "ebay_keyword": "my melody plush japan",
+      "anilist_search": "My Melody",
+      "anilist_id": null,
+      "tags": [
+        "キャラクター"
+      ]
+    },
+    {
+      "id": "cinnamoroll",
+      "name_ja": "シナモロール",
+      "name_en": "Cinnamoroll",
+      "trends_keyword": "cinnamoroll",
+      "ebay_keyword": "cinnamoroll plush japan",
+      "anilist_search": "Cinnamoroll",
+      "anilist_id": null,
+      "tags": [
+        "キャラクター"
+      ]
+    },
+    {
+      "id": "sylvanian-families",
+      "name_ja": "シルバニアファミリー",
+      "name_en": "Sylvanian Families",
+      "trends_keyword": "sylvanian families",
+      "ebay_keyword": "sylvanian families japan",
+      "anilist_search": "Sylvanian Families",
+      "anilist_id": null,
+      "tags": [
+        "キャラクター"
+      ]
     }
   ]
 }

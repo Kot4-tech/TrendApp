@@ -20,7 +20,7 @@ def run(command):
 def main():
     parser = argparse.ArgumentParser(description="Run daily TrendWatcher collection")
     parser.add_argument("--countries", default="US,GB,DE,FR,IT,ES,CA,AU,NL,PL,SG,HK,KR,TW,TH,ID,PH,BR,MX,JP")
-    parser.add_argument("--limit", type=int, default=15)
+    parser.add_argument("--limit", type=int, default=40)
     parser.add_argument("--trends-delay", type=int, default=3)
     parser.add_argument("--trends", action="store_true", help="Also collect Google Trends (rate-limit sensitive)")
     parser.add_argument("--no-discover", action="store_true", help="Skip candidate discovery")

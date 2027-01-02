@@ -107,10 +107,20 @@ def process_candidates(candidates, seed_products):
         if seed:
             ip_score = 1.0
 
+        # Season variants and very long light-novel titles make poor
+        # character-IP entries; keep the base work only.
+        title_text = candidate.get("name_en") or ""
+        is_season_variant = bool(re.search(r"\bseason\s*\d+\b", title_text, re.IGNORECASE))
         accepted = (
             bool(seed)
-            or (ip_score >= 0.72 and len(corroborating_sources) >= 2)
-            or "AniList Trending" in sources
+            or (
+                not is_season_variant
+                and len(title_text) <= 60
+                and (
+                    (ip_score >= 0.72 and len(corroborating_sources) >= 2)
+                    or "AniList Trending" in sources
+                )
+            )
         )
         product_id = seed["id"] if seed else None
         if accepted and not product_id:
@@ -126,6 +136,8 @@ def process_candidates(candidates, seed_products):
                         "anilist_search": candidate.get("name_en"),
                         "anilist_id": candidate.get("anilist_id"),
                         "tags": [],
+                        "_ip_score": ip_score,
+                        "_source_count": len(corroborating_sources),
                     }
                 )
                 accepted_ids.add(product_id)
@@ -142,4 +154,12 @@ def process_candidates(candidates, seed_products):
             }
         )
 
+    # Best-corroborated candidates first, so the product limit keeps the
+    # strongest discoveries instead of whichever source listed first.
+    accepted_products.sort(
+        key=lambda p: (p.get("_source_count", 0), p.get("_ip_score", 0)), reverse=True
+    )
+    for product in accepted_products:
+        product.pop("_ip_score", None)
+        product.pop("_source_count", None)
     return processed, accepted_products
