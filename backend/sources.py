@@ -8,6 +8,7 @@ their environment variables are not configured.
 from __future__ import annotations
 
 import os
+import time
 import urllib.parse
 from datetime import date, timedelta
 
@@ -246,6 +247,7 @@ def fetch_yahoo_shopping_count(keyword):
         "query": keyword,
         "results": 1,
     })
+    time.sleep(1.1)  # Yahoo!商品検索APIは1クエリ/秒まで
     result = request_json(f"https://shopping.yahooapis.jp/ShoppingWebService/V3/itemSearch?{query}")
     return {"source": "Yahoo!ショッピング", "keyword": keyword, "count": result.get("totalResultsAvailable")}
 
