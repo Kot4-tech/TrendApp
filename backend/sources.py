@@ -29,10 +29,9 @@ def candidate(name_ja, name_en, source, signal, country=None, **extra):
 
 
 def fetch_jikan_top(limit=20):
-    try:
-        result = request_json(f"https://api.jikan.moe/v4/top/anime?limit={limit}&sfw=true&filter=airing", timeout=60)
-    except Exception:
-        result = request_json(f"https://api.jikan.moe/v4/top/anime?limit={limit}&sfw=true&filter=airing", timeout=60)
+    # Jikan often times out; one short attempt so discovery is not blocked
+    # for two minutes waiting on a dead source.
+    result = request_json(f"https://api.jikan.moe/v4/top/anime?limit={limit}&sfw=true&filter=airing", timeout=15)
     rows = []
     for item in result.get("data") or []:
         rows.append(candidate(

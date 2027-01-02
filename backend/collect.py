@@ -179,9 +179,16 @@ def fetch_google_trends_candidates(countries, limit=20):
     except ImportError as error:
         raise RuntimeError("trendspyg is not installed. Run: pip install -r backend/requirements.txt") from error
 
+    def _rss_one(country):
+        try:
+            return country, download_google_trends_rss(geo=country["code"], normalize=True)
+        except Exception:
+            return country, {}
+
     candidates = []
-    for country in countries:
-        result = download_google_trends_rss(geo=country["code"], normalize=True)
+    with ThreadPoolExecutor(max_workers=10) as pool:
+        rss_results = list(pool.map(_rss_one, countries))
+    for country, result in rss_results:
         for trend in (result.get("trends") or [])[:limit]:
             keyword = trend.get("keyword") or ""
             if not keyword:
@@ -461,21 +468,31 @@ def main():
                 ("TMDB", fetch_tmdb_trending),
                 ("RAWG", fetch_rawg_popular),
             ]
-            for name, fetcher in extra_sources:
+            def _extra_one(item):
+                name, fetcher = item
                 try:
                     values = fetcher()
-                    discovered_candidates.extend(values)
                     print(f"  {name}: {len(values)} candidates")
+                    return values
                 except Exception as error:
                     print(f"  {name} skipped: {error}", file=sys.stderr)
+                    return []
 
-            for country in countries:
-                try:
-                    values = fetch_wikipedia_top(country["code"])
+            with ThreadPoolExecutor(max_workers=5) as pool:
+                for values in pool.map(_extra_one, extra_sources):
                     discovered_candidates.extend(values)
-                    print(f"  Wikipedia Pageviews {country['code']}: {len(values)} candidates")
+
+            def _wiki_top_one(country):
+                try:
+                    return fetch_wikipedia_top(country["code"])
                 except Exception as error:
                     print(f"  Wikipedia Pageviews {country['code']} skipped: {error}", file=sys.stderr)
+                    return []
+
+            with ThreadPoolExecutor(max_workers=10) as pool:
+                for values in pool.map(_wiki_top_one, countries):
+                    discovered_candidates.extend(values)
+            print("  Wikipedia Pageviews: done")
         except Exception as error:
             print(f"  Extra sources skipped: {error}", file=sys.stderr)
 
