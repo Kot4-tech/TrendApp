@@ -187,7 +187,12 @@ def _save_rankings(cursor, rows, run_date):
         )
         ranked = sorted(
             country_rows,
-            key=lambda row: (-(row.get("score") or 0), row["product_id"]),
+            key=lambda row: (
+                -(row.get("score") or 0),
+                -(row.get("wiki_views") or 0),
+                -(row.get("trends_score") or 0),
+                row["product_id"],
+            ),
         )[:10]
         for rank, row in enumerate(ranked, start=1):
             cursor.execute(
