@@ -314,6 +314,39 @@ def fetch_wikipedia_views(products, countries):
     views = {}
     fallback_keys = set()
     english_cache = {}
+    langlinks_cache = {}
+
+    def local_title(product, project):
+        """Exact local-language article title via English Wikipedia langlinks."""
+        lang = project.split(".")[0]
+        if lang in ("en", "ja"):
+            return None
+        english_title = (product.get("name_en") or "").strip()
+        if not english_title:
+            return None
+        if english_title not in langlinks_cache:
+            query = urllib.parse.urlencode({
+                "action": "query",
+                "prop": "langlinks",
+                "titles": english_title,
+                "lllimit": "max",
+                "format": "json",
+            })
+            links = {}
+            try:
+                result = request_json(
+                    f"https://en.wikipedia.org/w/api.php?{query}",
+                    headers={"User-Agent": "TrendWatcher/0.1 (student project)"},
+                    timeout=20,
+                )
+                pages = (result.get("query") or {}).get("pages") or {}
+                for page in pages.values():
+                    for link in page.get("langlinks") or []:
+                        links[link.get("lang")] = link.get("*")
+            except Exception:
+                links = {}
+            langlinks_cache[english_title] = links
+        return langlinks_cache[english_title].get(lang)
     for country in countries:
         project = WIKIPEDIA_PROJECTS.get(country["code"], "en.wikipedia")
         for product in products:
@@ -328,6 +361,12 @@ def fetch_wikipedia_views(products, countries):
             title = (title or product.get("name_en") or product.get("name_ja") or "").strip()
             if not title:
                 continue
+            # Prefer the exact local-language title (e.g. Korean/Thai
+            # Chiikawa) so ID/KR/TH/TW measure local interest instead of
+            # falling back to English views.
+            exact_local = local_title(product, project)
+            if exact_local:
+                title = exact_local
             value = _wikipedia_views_for_title(project, title, target)
             if value is None or value < 50:
                 resolved = _wikipedia_resolve_title(project, title)
