@@ -209,15 +209,18 @@ def fetch_etsy_count(keyword, limit=25):
 
 def fetch_rakuten_count(keyword):
     app_id = os.getenv("RAKUTEN_APPLICATION_ID")
-    if not app_id:
+    access_key = os.getenv("RAKUTEN_ACCESS_KEY")
+    if not app_id or not access_key:
         return None
     query = urllib.parse.urlencode({
         "applicationId": app_id,
+        "accessKey": access_key,
         "keyword": keyword,
         "hits": 1,
         "format": "json",
     })
-    result = request_json(f"https://app.rakuten.co.jp/services/api/IchibaItem/Search/20220601?{query}")
+    time.sleep(1.1)  # 楽天ウェブサービスは約1リクエスト/秒まで
+    result = request_json(f"https://openapi.rakuten.co.jp/ichibams/api/IchibaItem/Search/20260701?{query}")
     return {"source": "楽天市場API", "keyword": keyword, "count": result.get("count")}
 
 
