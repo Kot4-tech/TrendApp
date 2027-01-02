@@ -548,8 +548,14 @@ def main():
                 views = wiki_views.get((product["id"], country["code"]))
                 if views is None:
                     continue
-                effective = views * 0.1 if (product["id"], country["code"]) in wiki_fallback_keys else views
+                is_fallback = (product["id"], country["code"]) in wiki_fallback_keys
+                effective = views * 0.1 if is_fallback else views
                 score = 100 * math.log10(effective + 1) / math.log10(5000)
+                if is_fallback:
+                    # No local article at all: cap so English-language
+                    # buzz for new titles cannot top a country's ranking
+                    # over products with real local attention.
+                    score = min(score, 40.0)
                 wiki_scores[(product["id"], country["code"])] = round(min(100.0, score), 1)
         print(f"Wikipedia pageviews: {len(wiki_views)} rows")
 
