@@ -536,36 +536,21 @@ def main():
         print("Fetching Wikipedia pageviews...")
         wiki_views, wiki_fallback_keys = fetch_wikipedia_views(products, countries)
         for country in countries:
-            # Normalize local-language views against the local maximum only.
-            # English fallback views are far larger in absolute terms, so
-            # including them in the maximum crushes every local score and
-            # makes non-English countries copy the English ranking.
-            local_views = [
-                wiki_views.get((product["id"], country["code"]), 0)
-                for product in products
-                if (product["id"], country["code"]) not in wiki_fallback_keys
-            ]
-            fallback_views = [
-                wiki_views.get((product["id"], country["code"]), 0)
-                for product in products
-                if (product["id"], country["code"]) in wiki_fallback_keys
-            ]
-            max_local = max(local_views, default=0)
-            max_fallback = max(fallback_views, default=0)
+            # Absolute log scale (5,000 daily views = 100) instead of
+            # normalizing by each country's maximum: max-normalization
+            # made the single resolved local article jump to 100 while
+            # everything else sat at fallback level, and including English
+            # fallback views in the maximum copied the English ranking
+            # into non-English countries. Fallback views are discounted
+            # to 10% because they measure English-language interest, not
+            # this country's.
             for product in products:
                 views = wiki_views.get((product["id"], country["code"]))
                 if views is None:
                     continue
-                if (product["id"], country["code"]) in wiki_fallback_keys:
-                    # No local article: weak evidence of local interest.
-                    # Cap at 35 so fallback-only products cannot outrank
-                    # products with real local-language attention.
-                    if max_fallback > 0:
-                        score = 35 * math.log10(views + 1) / math.log10(max_fallback + 1)
-                        wiki_scores[(product["id"], country["code"])] = round(score, 1)
-                elif max_local > 0:
-                    score = 100 * math.log10(views + 1) / math.log10(max_local + 1)
-                    wiki_scores[(product["id"], country["code"])] = round(score, 1)
+                effective = views * 0.1 if (product["id"], country["code"]) in wiki_fallback_keys else views
+                score = 100 * math.log10(effective + 1) / math.log10(5000)
+                wiki_scores[(product["id"], country["code"])] = round(min(100.0, score), 1)
         print(f"Wikipedia pageviews: {len(wiki_views)} rows")
 
     market_counts = {}
