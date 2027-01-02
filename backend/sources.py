@@ -313,7 +313,16 @@ def fetch_wikipedia_views(products, countries):
     views = {}
     fallback_keys = set()
     english_cache = {}
-    langlinks_cache = {}
+    # Persistent langlinks cache: titles rarely change, and repeated
+    # langlinks calls get throttled, silently dropping local titles.
+    import json as _json
+    from pathlib import Path as _Path
+
+    _cache_path = _Path(__file__).resolve().parents[1] / "data" / "langlinks-cache.json"
+    try:
+        langlinks_cache = _json.loads(_cache_path.read_text(encoding="utf-8"))
+    except Exception:
+        langlinks_cache = {}
 
     def local_title(product, project):
         """Exact local-language article title via English Wikipedia langlinks."""
@@ -396,6 +405,13 @@ def fetch_wikipedia_views(products, countries):
         return (product["id"], country["code"]), value, is_fallback
 
     from concurrent.futures import ThreadPoolExecutor
+
+    try:
+        _cache_path.write_text(
+            _json.dumps(langlinks_cache, ensure_ascii=False, indent=1), encoding="utf-8"
+        )
+    except Exception:
+        pass
 
     pairs = [(country, product) for country in countries for product in products]
     with ThreadPoolExecutor(max_workers=10) as pool:
