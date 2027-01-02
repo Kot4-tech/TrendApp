@@ -574,13 +574,14 @@ def main():
                 is_fallback = (product["id"], country["code"]) in wiki_fallback_keys
                 effective = views * 0.1 if is_fallback else views
                 score = 100 * math.log10(effective + 1) / math.log10(5000)
-                if is_fallback and score > 40.0:
-                    # No local article at all: compress above 40 so
+                if is_fallback and score > 30.0:
+                    # No local article at all: compress above 30 so
                     # English-language buzz cannot top a country's ranking
-                    # over products with real local attention, while still
-                    # preserving order among fallback products (a hard cap
-                    # made whole countries tie at one score).
-                    score = 40.0 + (score - 40.0) * 0.15
+                    # over products with real local attention (even a
+                    # small local article, ~30 views, scores ~41), while
+                    # still preserving order among fallback products (a
+                    # hard cap made whole countries tie at one score).
+                    score = 30.0 + (score - 30.0) * 0.1
                 wiki_scores[(product["id"], country["code"])] = round(min(100.0, score), 1)
         print(f"Wikipedia pageviews: {len(wiki_views)} rows")
 

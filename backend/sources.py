@@ -272,10 +272,19 @@ def _wikipedia_views_for_title(project, title, target):
         "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/"
         f"{project}/all-access/all-agents/{article}/daily/{target:%Y%m%d}/{target:%Y%m%d}"
     )
-    try:
-        result = request_json(url, headers={"User-Agent": "TrendWatcher/0.1 (student project)"}, timeout=20)
-    except Exception:
-        return None
+    # Retry once: under parallel load Wikimedia intermittently drops
+    # requests, and a dropped local fetch silently becomes English
+    # fallback, which distorts non-English rankings.
+    import time as _time
+
+    for attempt in range(2):
+        try:
+            result = request_json(url, headers={"User-Agent": "TrendWatcher/0.1 (student project)"}, timeout=20)
+            break
+        except Exception:
+            if attempt == 1:
+                return None
+            _time.sleep(1.5)
     items = result.get("items") or []
     return int(items[0].get("views") or 0) if items else None
 
