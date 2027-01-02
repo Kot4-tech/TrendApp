@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-22T01:15:00+09:00",
-  "date": "2026-12-22",
+  "generated_at": "2027-01-02T01:41:55.252209+00:00",
+  "date": "2027-01-02",
   "mode": "sample",
   "countries": [
     {
@@ -19,9 +19,84 @@
       "name_ja": "ドイツ"
     },
     {
+      "code": "FR",
+      "name_en": "France",
+      "name_ja": "フランス"
+    },
+    {
+      "code": "IT",
+      "name_en": "Italy",
+      "name_ja": "イタリア"
+    },
+    {
+      "code": "ES",
+      "name_en": "Spain",
+      "name_ja": "スペイン"
+    },
+    {
+      "code": "CA",
+      "name_en": "Canada",
+      "name_ja": "カナダ"
+    },
+    {
+      "code": "AU",
+      "name_en": "Australia",
+      "name_ja": "オーストラリア"
+    },
+    {
+      "code": "NL",
+      "name_en": "Netherlands",
+      "name_ja": "オランダ"
+    },
+    {
+      "code": "PL",
+      "name_en": "Poland",
+      "name_ja": "ポーランド"
+    },
+    {
+      "code": "SG",
+      "name_en": "Singapore",
+      "name_ja": "シンガポール"
+    },
+    {
+      "code": "HK",
+      "name_en": "Hong Kong",
+      "name_ja": "香港"
+    },
+    {
       "code": "KR",
       "name_en": "South Korea",
       "name_ja": "韓国"
+    },
+    {
+      "code": "TW",
+      "name_en": "Taiwan",
+      "name_ja": "台湾"
+    },
+    {
+      "code": "TH",
+      "name_en": "Thailand",
+      "name_ja": "タイ"
+    },
+    {
+      "code": "ID",
+      "name_en": "Indonesia",
+      "name_ja": "インドネシア"
+    },
+    {
+      "code": "PH",
+      "name_en": "Philippines",
+      "name_ja": "フィリピン"
+    },
+    {
+      "code": "BR",
+      "name_en": "Brazil",
+      "name_ja": "ブラジル"
+    },
+    {
+      "code": "MX",
+      "name_en": "Mexico",
+      "name_ja": "メキシコ"
     },
     {
       "code": "JP",
@@ -31,1065 +106,2332 @@
   ],
   "products": [
     {
-      "anilist_id": 140842,
-      "anilist_search": "Chiikawa",
-      "ebay_keyword": "chiikawa plush japan",
       "id": "chiikawa",
-      "name_en": "Chiikawa",
       "name_ja": "ちいかわ",
+      "name_en": "Chiikawa",
+      "trends_keyword": "chiikawa",
+      "ebay_keyword": "chiikawa plush japan",
+      "anilist_search": "Chiikawa",
+      "anilist_id": 140842,
       "tags": [
         "キャラクター",
         "ぬいぐるみ",
         "アニメ"
-      ],
-      "trends_keyword": "chiikawa"
+      ]
     },
     {
-      "anilist_id": null,
-      "anilist_search": null,
-      "ebay_keyword": "mofusand plush japan",
-      "id": "mofusand",
-      "name_en": "mofusand",
-      "name_ja": "mofusand",
-      "tags": [
-        "キャラクター",
-        "猫",
-        "雑貨"
-      ],
-      "trends_keyword": "mofusand"
-    },
-    {
-      "anilist_id": null,
-      "anilist_search": null,
-      "ebay_keyword": "monchhichi plush japan",
-      "id": "monchhichi",
-      "name_en": "Monchhichi",
-      "name_ja": "モンチッチ",
-      "tags": [
-        "キャラクター",
-        "ぬいぐるみ",
-        "レトロ"
-      ],
-      "trends_keyword": "monchhichi"
-    },
-    {
-      "anilist_id": null,
-      "anilist_search": null,
-      "ebay_keyword": "sonny angel hippers japan",
-      "id": "sonny-angel",
-      "name_en": "Sonny Angel",
-      "name_ja": "Sonny Angel",
-      "tags": [
-        "フィギュア",
-        "ブラインドボックス",
-        "雑貨"
-      ],
-      "trends_keyword": "sonny angel hippers"
-    },
-    {
-      "anilist_id": null,
-      "anilist_search": null,
-      "ebay_keyword": "tamagotchi japan limited",
-      "id": "tamagotchi",
-      "name_en": "Tamagotchi",
-      "name_ja": "たまごっち",
-      "tags": [
-        "玩具",
-        "電子ペット",
-        "レトロ"
-      ],
-      "trends_keyword": "tamagotchi"
-    },
-    {
-      "anilist_id": null,
-      "anilist_search": "Crayon Shin-chan",
-      "ebay_keyword": "crayon shin chan plush japan",
       "id": "crayon-shinchan",
-      "name_en": "Crayon Shin-chan",
       "name_ja": "クレヨンしんちゃん",
+      "name_en": "Crayon Shin-chan",
+      "trends_keyword": "crayon shin chan",
+      "ebay_keyword": "crayon shin chan plush japan",
+      "anilist_search": "Crayon Shin-chan",
+      "anilist_id": null,
       "tags": [
         "アニメ",
         "キャラクター",
         "雑貨"
-      ],
-      "trends_keyword": "crayon shin chan"
+      ]
     },
     {
-      "anilist_id": null,
-      "anilist_search": null,
-      "ebay_keyword": "pompompurin plush japan",
-      "id": "pompompurin",
-      "name_en": "Pompompurin",
-      "name_ja": "ポムポムプリン",
-      "tags": [
-        "サンリオ",
-        "キャラクター",
-        "ぬいぐるみ"
-      ],
-      "trends_keyword": "pompompurin"
+      "id": "firefly-wedding",
+      "name_ja": "ホタルの嫁入り",
+      "name_en": "Firefly Wedding",
+      "trends_keyword": "Firefly Wedding",
+      "ebay_keyword": "Firefly Wedding",
+      "anilist_search": "Firefly Wedding",
+      "anilist_id": 205909,
+      "tags": []
     },
     {
-      "anilist_id": null,
-      "anilist_search": null,
-      "ebay_keyword": "hello kitty japan limited plush",
-      "id": "hello-kitty",
-      "name_en": "Hello Kitty",
-      "name_ja": "ハローキティ",
-      "tags": [
-        "サンリオ",
-        "キャラクター",
-        "日本限定"
-      ],
-      "trends_keyword": "hello kitty japan limited"
-    },
-    {
-      "anilist_id": null,
-      "anilist_search": "Mobile Suit Gundam",
-      "ebay_keyword": "gunpla limited japan model kit",
       "id": "gunpla",
-      "name_en": "Gunpla",
       "name_ja": "ガンプラ",
+      "name_en": "Gunpla",
+      "trends_keyword": "gunpla",
+      "ebay_keyword": "gunpla limited japan model kit",
+      "anilist_search": "Mobile Suit Gundam",
+      "anilist_id": null,
       "tags": [
         "ホビー",
         "プラモデル",
         "アニメ"
-      ],
-      "trends_keyword": "gunpla"
+      ]
     },
     {
+      "id": "hello-kitty",
+      "name_ja": "ハローキティ",
+      "name_en": "Hello Kitty",
+      "trends_keyword": "hello kitty japan limited",
+      "ebay_keyword": "hello kitty japan limited plush",
+      "anilist_search": null,
       "anilist_id": null,
-      "anilist_search": "Pokemon",
-      "ebay_keyword": "japanese pokemon cards booster box",
+      "tags": [
+        "サンリオ",
+        "キャラクター",
+        "日本限定"
+      ]
+    },
+    {
+      "id": "mofusand",
+      "name_ja": "mofusand",
+      "name_en": "mofusand",
+      "trends_keyword": "mofusand",
+      "ebay_keyword": "mofusand plush japan",
+      "anilist_search": null,
+      "anilist_id": null,
+      "tags": [
+        "キャラクター",
+        "猫",
+        "雑貨"
+      ]
+    },
+    {
+      "id": "monchhichi",
+      "name_ja": "モンチッチ",
+      "name_en": "Monchhichi",
+      "trends_keyword": "monchhichi",
+      "ebay_keyword": "monchhichi plush japan",
+      "anilist_search": null,
+      "anilist_id": null,
+      "tags": [
+        "キャラクター",
+        "ぬいぐるみ",
+        "レトロ"
+      ]
+    },
+    {
+      "id": "one-piece",
+      "name_ja": "ONE PIECE",
+      "name_en": "ONE PIECE",
+      "trends_keyword": "ONE PIECE",
+      "ebay_keyword": "ONE PIECE",
+      "anilist_search": "ONE PIECE",
+      "anilist_id": 21,
+      "tags": []
+    },
+    {
       "id": "pokemon-cards",
-      "name_en": "Pokemon Cards",
       "name_ja": "ポケモンカード",
+      "name_en": "Pokemon Cards",
+      "trends_keyword": "japanese pokemon cards",
+      "ebay_keyword": "japanese pokemon cards booster box",
+      "anilist_search": "Pokemon",
+      "anilist_id": null,
       "tags": [
         "トレーディングカード",
         "コレクション",
         "ゲーム"
-      ],
-      "trends_keyword": "japanese pokemon cards"
+      ]
+    },
+    {
+      "id": "pompompurin",
+      "name_ja": "ポムポムプリン",
+      "name_en": "Pompompurin",
+      "trends_keyword": "pompompurin",
+      "ebay_keyword": "pompompurin plush japan",
+      "anilist_search": null,
+      "anilist_id": null,
+      "tags": [
+        "サンリオ",
+        "キャラクター",
+        "ぬいぐるみ"
+      ]
+    },
+    {
+      "id": "sonny-angel",
+      "name_ja": "Sonny Angel",
+      "name_en": "Sonny Angel",
+      "trends_keyword": "sonny angel hippers",
+      "ebay_keyword": "sonny angel hippers japan",
+      "anilist_search": null,
+      "anilist_id": null,
+      "tags": [
+        "フィギュア",
+        "ブラインドボックス",
+        "雑貨"
+      ]
+    },
+    {
+      "id": "tamagotchi",
+      "name_ja": "たまごっち",
+      "name_en": "Tamagotchi",
+      "trends_keyword": "tamagotchi",
+      "ebay_keyword": "tamagotchi japan limited",
+      "anilist_search": null,
+      "anilist_id": null,
+      "tags": [
+        "玩具",
+        "電子ペット",
+        "レトロ"
+      ]
+    },
+    {
+      "id": "the-exiled-heavy-knight-knows-how-to-game-the-system",
+      "name_ja": "追放された転生重騎士はゲーム知識で無双する",
+      "name_en": "The Exiled Heavy Knight Knows How to Game the System",
+      "trends_keyword": "The Exiled Heavy Knight Knows How to Game the System",
+      "ebay_keyword": "The Exiled Heavy Knight Knows How to Game the System",
+      "anilist_search": "The Exiled Heavy Knight Knows How to Game the System",
+      "anilist_id": 180136,
+      "tags": []
     }
   ],
   "rows": [
     {
+      "product_id": "one-piece",
+      "country": "AU",
+      "date": "2027-01-02",
+      "rank": 1,
+      "trends_score": 100,
+      "ebay_count": 92176,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": 32.5,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 3673,
+      "score": 82.0,
+      "history": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "history_dates": [
+        "2026-12-27",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-02"
+      ],
+      "factor_text": ""
+    },
+    {
       "product_id": "chiikawa",
-      "country": "US",
-      "date": "2026-12-22",
-      "trends_score": 85,
-      "ebay_count": 1555,
-      "ebay_median_price": 60.38,
-      "score": 78.5,
-      "factor_text": ""
-    },
-    {
-      "product_id": "mofusand",
-      "country": "US",
-      "date": "2026-12-22",
-      "trends_score": 63,
-      "ebay_count": 1919,
-      "ebay_median_price": 56.21,
-      "score": 66.7,
-      "factor_text": ""
-    },
-    {
-      "product_id": "monchhichi",
-      "country": "US",
-      "date": "2026-12-22",
-      "trends_score": 45,
-      "ebay_count": 857,
-      "ebay_median_price": 28.86,
-      "score": 41.9,
-      "factor_text": ""
-    },
-    {
-      "product_id": "sonny-angel",
-      "country": "US",
-      "date": "2026-12-22",
-      "trends_score": 68,
-      "ebay_count": 2270,
-      "ebay_median_price": 43.33,
-      "score": 74.2,
-      "factor_text": ""
-    },
-    {
-      "product_id": "tamagotchi",
-      "country": "US",
-      "date": "2026-12-22",
-      "trends_score": 49,
-      "ebay_count": 636,
-      "ebay_median_price": 24.8,
-      "score": 42.3,
-      "factor_text": ""
-    },
-    {
-      "product_id": "crayon-shinchan",
-      "country": "US",
-      "date": "2026-12-22",
-      "trends_score": 67,
-      "ebay_count": 2025,
-      "ebay_median_price": 71.79,
-      "score": 70.7,
-      "factor_text": ""
-    },
-    {
-      "product_id": "pompompurin",
-      "country": "US",
-      "date": "2026-12-22",
-      "trends_score": 93,
-      "ebay_count": 4220,
-      "ebay_median_price": 66.54,
-      "score": 95.0,
+      "country": "AU",
+      "date": "2027-01-02",
+      "rank": 2,
+      "trends_score": 91,
+      "ebay_count": 14834,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": 101.05,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 1756,
+      "score": 72.9,
+      "history": [
+        97,
+        90,
+        90,
+        90,
+        88,
+        88,
+        100,
+        91
+      ],
+      "history_dates": [
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-01",
+        "2027-01-02"
+      ],
       "factor_text": ""
     },
     {
       "product_id": "hello-kitty",
-      "country": "US",
-      "date": "2026-12-22",
+      "country": "AU",
+      "date": "2027-01-02",
+      "rank": 3,
+      "trends_score": 92,
+      "ebay_count": 8724,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": 83.3,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 1965,
+      "score": 72.6,
+      "history": [
+        100,
+        93,
+        94,
+        94,
+        92
+      ],
+      "history_dates": [
+        "2026-12-26",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-31",
+        "2027-01-02"
+      ],
+      "factor_text": ""
+    },
+    {
+      "product_id": "firefly-wedding",
+      "country": "BR",
+      "date": "2027-01-02",
+      "rank": 1,
+      "trends_score": 35,
+      "ebay_count": null,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": null,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 2054,
+      "score": 20.3,
+      "history": [
+        15,
+        35,
+        35,
+        35,
+        35
+      ],
+      "history_dates": [
+        "2026-12-26",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2027-01-02"
+      ],
+      "factor_text": ""
+    },
+    {
+      "product_id": "hello-kitty",
+      "country": "BR",
+      "date": "2027-01-02",
+      "rank": 2,
+      "trends_score": 35,
+      "ebay_count": null,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": null,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 1965,
+      "score": 20.2,
+      "history": [
+        53,
+        32,
+        33,
+        35,
+        35
+      ],
+      "history_dates": [
+        "2026-12-26",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-31",
+        "2027-01-02"
+      ],
+      "factor_text": ""
+    },
+    {
+      "product_id": "chiikawa",
+      "country": "BR",
+      "date": "2027-01-02",
+      "rank": 3,
+      "trends_score": 34,
+      "ebay_count": null,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": null,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 1756,
+      "score": 19.9,
+      "history": [
+        35,
+        41,
+        31,
+        32,
+        32,
+        33,
+        35,
+        34
+      ],
+      "history_dates": [
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-01",
+        "2027-01-02"
+      ],
+      "factor_text": ""
+    },
+    {
+      "product_id": "one-piece",
+      "country": "CA",
+      "date": "2027-01-02",
+      "rank": 1,
+      "trends_score": 100,
+      "ebay_count": 121946,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": 72.53,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 3673,
+      "score": 82.0,
+      "history": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "history_dates": [
+        "2026-12-27",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-02"
+      ],
+      "factor_text": ""
+    },
+    {
+      "product_id": "chiikawa",
+      "country": "CA",
+      "date": "2027-01-02",
+      "rank": 2,
+      "trends_score": 91,
+      "ebay_count": 19747,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": 56.41,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 1756,
+      "score": 73.0,
+      "history": [
+        97,
+        90,
+        90,
+        90,
+        88,
+        88,
+        100,
+        91
+      ],
+      "history_dates": [
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-01",
+        "2027-01-02"
+      ],
+      "factor_text": ""
+    },
+    {
+      "product_id": "hello-kitty",
+      "country": "CA",
+      "date": "2027-01-02",
+      "rank": 3,
+      "trends_score": 92,
+      "ebay_count": 6761,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": 101.1,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 1965,
+      "score": 71.7,
+      "history": [
+        100,
+        93,
+        94,
+        94,
+        92
+      ],
+      "history_dates": [
+        "2026-12-26",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-31",
+        "2027-01-02"
+      ],
+      "factor_text": ""
+    },
+    {
+      "product_id": "chiikawa",
+      "country": "DE",
+      "date": "2027-01-02",
+      "rank": 1,
+      "trends_score": 34,
+      "ebay_count": 389,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": 40.16,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 1756,
+      "score": 34.5,
+      "history": [
+        34,
+        36,
+        31,
+        32,
+        35,
+        38,
+        48,
+        34
+      ],
+      "history_dates": [
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-01",
+        "2027-01-02"
+      ],
+      "factor_text": ""
+    },
+    {
+      "product_id": "tamagotchi",
+      "country": "DE",
+      "date": "2027-01-02",
+      "rank": 2,
+      "trends_score": 33,
+      "ebay_count": 310,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": 97.59,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 1416,
+      "score": 33.3,
+      "history": [
+        73,
+        32,
+        34,
+        88,
+        33
+      ],
+      "history_dates": [
+        "2026-12-26",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-01",
+        "2027-01-02"
+      ],
+      "factor_text": ""
+    },
+    {
+      "product_id": "hello-kitty",
+      "country": "DE",
+      "date": "2027-01-02",
+      "rank": 3,
+      "trends_score": 35,
+      "ebay_count": 79,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": 39.53,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 1965,
+      "score": 30.9,
+      "history": [
+        58,
+        32,
+        33,
+        35,
+        35
+      ],
+      "history_dates": [
+        "2026-12-26",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-31",
+        "2027-01-02"
+      ],
+      "factor_text": ""
+    },
+    {
+      "product_id": "hello-kitty",
+      "country": "ES",
+      "date": "2027-01-02",
+      "rank": 1,
+      "trends_score": 35,
+      "ebay_count": 4355,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": 91.22,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 1965,
+      "score": 38.3,
+      "history": [
+        67,
+        32,
+        33,
+        74,
+        69,
+        35
+      ],
+      "history_dates": [
+        "2026-12-26",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-31",
+        "2027-01-01",
+        "2027-01-02"
+      ],
+      "factor_text": ""
+    },
+    {
+      "product_id": "monchhichi",
+      "country": "ES",
+      "date": "2027-01-02",
+      "rank": 2,
+      "trends_score": 30,
+      "ebay_count": 4688,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": 88.94,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 674,
+      "score": 35.6,
+      "history": [
+        30,
+        32,
+        28,
+        29,
+        29,
+        31,
+        31,
+        30
+      ],
+      "history_dates": [
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-01",
+        "2027-01-02"
+      ],
+      "factor_text": ""
+    },
+    {
+      "product_id": "tamagotchi",
+      "country": "ES",
+      "date": "2027-01-02",
+      "rank": 3,
+      "trends_score": 33,
+      "ebay_count": 1285,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": 153.23,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 1416,
+      "score": 34.8,
+      "history": [
+        34,
+        32,
+        66,
+        65,
+        33
+      ],
+      "history_dates": [
+        "2026-12-26",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-01",
+        "2027-01-02"
+      ],
+      "factor_text": ""
+    },
+    {
+      "product_id": "tamagotchi",
+      "country": "FR",
+      "date": "2027-01-02",
+      "rank": 1,
+      "trends_score": 33,
+      "ebay_count": 86,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": 132.63,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 1416,
+      "score": 31.7,
+      "history": [
+        34,
+        32,
+        34,
+        35,
+        33
+      ],
+      "history_dates": [
+        "2026-12-26",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-01",
+        "2027-01-02"
+      ],
+      "factor_text": ""
+    },
+    {
+      "product_id": "chiikawa",
+      "country": "FR",
+      "date": "2027-01-02",
+      "rank": 2,
+      "trends_score": 34,
+      "ebay_count": 34,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": 60.77,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 1756,
+      "score": 29.8,
+      "history": [
+        34,
+        34,
+        31,
+        32,
+        32,
+        33,
+        35,
+        34
+      ],
+      "history_dates": [
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-01",
+        "2027-01-02"
+      ],
+      "factor_text": ""
+    },
+    {
+      "product_id": "the-exiled-heavy-knight-knows-how-to-game-the-system",
+      "country": "FR",
+      "date": "2027-01-02",
+      "rank": 3,
+      "trends_score": 32,
+      "ebay_count": 8,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": 8.88,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 1137,
+      "score": 24.8,
+      "history": [
+        35,
+        31,
+        32,
+        32,
+        32
+      ],
+      "history_dates": [
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-02"
+      ],
+      "factor_text": ""
+    },
+    {
+      "product_id": "one-piece",
+      "country": "GB",
+      "date": "2027-01-02",
+      "rank": 1,
+      "trends_score": 100,
+      "ebay_count": 62178,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": 31.2,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 3673,
+      "score": 82.0,
+      "history": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "history_dates": [
+        "2026-12-27",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-02"
+      ],
+      "factor_text": ""
+    },
+    {
+      "product_id": "chiikawa",
+      "country": "GB",
+      "date": "2027-01-02",
+      "rank": 2,
+      "trends_score": 91,
+      "ebay_count": 6126,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": 29.81,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 1756,
+      "score": 71.7,
+      "history": [
+        97,
+        90,
+        90,
+        90,
+        88,
+        88,
+        100,
+        91
+      ],
+      "history_dates": [
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-01",
+        "2027-01-02"
+      ],
+      "factor_text": ""
+    },
+    {
+      "product_id": "pokemon-cards",
+      "country": "GB",
+      "date": "2027-01-02",
+      "rank": 3,
       "trends_score": 84,
-      "ebay_count": 3489,
-      "ebay_median_price": 31.56,
-      "score": 88.5,
-      "factor_text": ""
-    },
-    {
-      "product_id": "gunpla",
-      "country": "US",
-      "date": "2026-12-22",
-      "trends_score": 45,
-      "ebay_count": 419,
-      "ebay_median_price": 14.18,
-      "score": 37.1,
-      "factor_text": ""
-    },
-    {
-      "product_id": "pokemon-cards",
-      "country": "US",
-      "date": "2026-12-22",
-      "trends_score": 71,
-      "ebay_count": 973,
-      "ebay_median_price": 83.0,
-      "score": 61.9,
+      "ebay_count": 35086,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": 65.95,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 985,
+      "score": 71.5,
+      "history": [
+        94,
+        86,
+        85,
+        84
+      ],
+      "history_dates": [
+        "2026-12-26",
+        "2026-12-28",
+        "2026-12-29",
+        "2027-01-02"
+      ],
       "factor_text": ""
     },
     {
       "product_id": "chiikawa",
-      "country": "GB",
-      "date": "2026-12-22",
-      "trends_score": 68,
-      "ebay_count": 1803,
-      "ebay_median_price": 65.47,
-      "score": 69.0,
-      "factor_text": ""
-    },
-    {
-      "product_id": "mofusand",
-      "country": "GB",
-      "date": "2026-12-22",
-      "trends_score": 77,
-      "ebay_count": 3221,
-      "ebay_median_price": 46.36,
-      "score": 83.4,
-      "factor_text": ""
-    },
-    {
-      "product_id": "monchhichi",
-      "country": "GB",
-      "date": "2026-12-22",
-      "trends_score": 49,
-      "ebay_count": 771,
-      "ebay_median_price": 76.97,
-      "score": 43.8,
-      "factor_text": ""
-    },
-    {
-      "product_id": "sonny-angel",
-      "country": "GB",
-      "date": "2026-12-22",
-      "trends_score": 89,
-      "ebay_count": 3088,
-      "ebay_median_price": 15.19,
-      "score": 92.1,
-      "factor_text": ""
-    },
-    {
-      "product_id": "tamagotchi",
-      "country": "GB",
-      "date": "2026-12-22",
-      "trends_score": 45,
-      "ebay_count": 488,
-      "ebay_median_price": 15.56,
-      "score": 37.8,
-      "factor_text": ""
-    },
-    {
-      "product_id": "crayon-shinchan",
-      "country": "GB",
-      "date": "2026-12-22",
-      "trends_score": 92,
-      "ebay_count": 3100,
-      "ebay_median_price": 33.94,
-      "score": 94.2,
-      "factor_text": ""
-    },
-    {
-      "product_id": "pompompurin",
-      "country": "GB",
-      "date": "2026-12-22",
-      "trends_score": 96,
-      "ebay_count": 3278,
-      "ebay_median_price": 78.46,
-      "score": 97.1,
+      "country": "HK",
+      "date": "2027-01-02",
+      "rank": 1,
+      "trends_score": 34,
+      "ebay_count": 15956,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": 415.45,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 12,
+      "score": 39.4,
+      "history": [
+        34,
+        34,
+        31,
+        32,
+        32,
+        54,
+        35,
+        34
+      ],
+      "history_dates": [
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-01",
+        "2027-01-02"
+      ],
       "factor_text": ""
     },
     {
       "product_id": "hello-kitty",
-      "country": "GB",
-      "date": "2026-12-22",
-      "trends_score": 93,
-      "ebay_count": 1891,
-      "ebay_median_price": 18.55,
-      "score": 88.0,
-      "factor_text": ""
-    },
-    {
-      "product_id": "gunpla",
-      "country": "GB",
-      "date": "2026-12-22",
-      "trends_score": 71,
-      "ebay_count": 2275,
-      "ebay_median_price": 13.69,
-      "score": 76.4,
-      "factor_text": ""
-    },
-    {
-      "product_id": "pokemon-cards",
-      "country": "GB",
-      "date": "2026-12-22",
-      "trends_score": 71,
-      "ebay_count": 1746,
-      "ebay_median_price": 40.99,
-      "score": 70.5,
-      "factor_text": ""
-    },
-    {
-      "product_id": "chiikawa",
-      "country": "DE",
-      "date": "2026-12-22",
-      "trends_score": 70,
-      "ebay_count": 1000,
-      "ebay_median_price": 55.57,
-      "score": 61.5,
-      "factor_text": ""
-    },
-    {
-      "product_id": "mofusand",
-      "country": "DE",
-      "date": "2026-12-22",
-      "trends_score": 66,
-      "ebay_count": 934,
-      "ebay_median_price": 60.02,
-      "score": 57.9,
+      "country": "HK",
+      "date": "2027-01-02",
+      "rank": 2,
+      "trends_score": 35,
+      "ebay_count": 6315,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": 564.58,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 1965,
+      "score": 38.2,
+      "history": [
+        35,
+        32,
+        33,
+        35,
+        35
+      ],
+      "history_dates": [
+        "2026-12-26",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-31",
+        "2027-01-02"
+      ],
       "factor_text": ""
     },
     {
       "product_id": "monchhichi",
-      "country": "DE",
-      "date": "2026-12-22",
-      "trends_score": 62,
-      "ebay_count": 819,
-      "ebay_median_price": 25.59,
-      "score": 53.7,
+      "country": "HK",
+      "date": "2027-01-02",
+      "rank": 3,
+      "trends_score": 30,
+      "ebay_count": 6657,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": 489.8,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 674,
+      "score": 35.5,
+      "history": [
+        30,
+        32,
+        28,
+        29,
+        29,
+        29,
+        31,
+        30
+      ],
+      "history_dates": [
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-01",
+        "2027-01-02"
+      ],
       "factor_text": ""
     },
     {
-      "product_id": "sonny-angel",
-      "country": "DE",
-      "date": "2026-12-22",
-      "trends_score": 76,
-      "ebay_count": 3080,
-      "ebay_median_price": 12.61,
-      "score": 82.7,
-      "factor_text": ""
-    },
-    {
-      "product_id": "tamagotchi",
-      "country": "DE",
-      "date": "2026-12-22",
-      "trends_score": 63,
-      "ebay_count": 915,
-      "ebay_median_price": 59.16,
-      "score": 55.5,
-      "factor_text": ""
-    },
-    {
-      "product_id": "crayon-shinchan",
-      "country": "DE",
-      "date": "2026-12-22",
-      "trends_score": 92,
-      "ebay_count": 2092,
-      "ebay_median_price": 21.81,
-      "score": 89.5,
-      "factor_text": ""
-    },
-    {
-      "product_id": "pompompurin",
-      "country": "DE",
-      "date": "2026-12-22",
-      "trends_score": 76,
-      "ebay_count": 1878,
-      "ebay_median_price": 36.45,
-      "score": 75.6,
+      "product_id": "firefly-wedding",
+      "country": "ID",
+      "date": "2027-01-02",
+      "rank": 1,
+      "trends_score": 35,
+      "ebay_count": null,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": null,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 2054,
+      "score": 20.3,
+      "history": [
+        35,
+        35,
+        35,
+        35,
+        35
+      ],
+      "history_dates": [
+        "2026-12-26",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2027-01-02"
+      ],
       "factor_text": ""
     },
     {
       "product_id": "hello-kitty",
-      "country": "DE",
-      "date": "2026-12-22",
-      "trends_score": 79,
-      "ebay_count": 2711,
-      "ebay_median_price": 67.62,
-      "score": 84.9,
-      "factor_text": ""
-    },
-    {
-      "product_id": "gunpla",
-      "country": "DE",
-      "date": "2026-12-22",
-      "trends_score": 69,
-      "ebay_count": 2442,
-      "ebay_median_price": 61.83,
-      "score": 76.8,
-      "factor_text": ""
-    },
-    {
-      "product_id": "pokemon-cards",
-      "country": "DE",
-      "date": "2026-12-22",
-      "trends_score": 100,
-      "ebay_count": 3169,
-      "ebay_median_price": 69.45,
-      "score": 100.0,
+      "country": "ID",
+      "date": "2027-01-02",
+      "rank": 2,
+      "trends_score": 35,
+      "ebay_count": null,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": null,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 1965,
+      "score": 20.2,
+      "history": [
+        35,
+        32,
+        33,
+        35,
+        35
+      ],
+      "history_dates": [
+        "2026-12-26",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-31",
+        "2027-01-02"
+      ],
       "factor_text": ""
     },
     {
       "product_id": "chiikawa",
-      "country": "KR",
-      "date": "2026-12-22",
-      "trends_score": 78,
-      "ebay_count": 2254,
-      "ebay_median_price": 31.33,
-      "score": 81.2,
+      "country": "ID",
+      "date": "2027-01-02",
+      "rank": 3,
+      "trends_score": 34,
+      "ebay_count": null,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": null,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 1756,
+      "score": 19.9,
+      "history": [
+        34,
+        34,
+        31,
+        32,
+        32,
+        33,
+        35,
+        34
+      ],
+      "history_dates": [
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-01",
+        "2027-01-02"
+      ],
       "factor_text": ""
     },
     {
-      "product_id": "mofusand",
-      "country": "KR",
-      "date": "2026-12-22",
-      "trends_score": 46,
-      "ebay_count": 717,
-      "ebay_median_price": 71.59,
-      "score": 41.1,
+      "product_id": "one-piece",
+      "country": "IT",
+      "date": "2027-01-02",
+      "rank": 1,
+      "trends_score": 83,
+      "ebay_count": 63320,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": 63.0,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 579,
+      "score": 72.4,
+      "history": [
+        84,
+        82,
+        90,
+        83
+      ],
+      "history_dates": [
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2027-01-02"
+      ],
       "factor_text": ""
     },
     {
-      "product_id": "monchhichi",
-      "country": "KR",
-      "date": "2026-12-22",
-      "trends_score": 61,
-      "ebay_count": 2039,
-      "ebay_median_price": 37.76,
-      "score": 66.6,
+      "product_id": "chiikawa",
+      "country": "IT",
+      "date": "2027-01-02",
+      "rank": 2,
+      "trends_score": 34,
+      "ebay_count": 10029,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": 71.11,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 1756,
+      "score": 39.9,
+      "history": [
+        34,
+        34,
+        31,
+        32,
+        32,
+        33,
+        35,
+        34
+      ],
+      "history_dates": [
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-01",
+        "2027-01-02"
+      ],
       "factor_text": ""
     },
     {
-      "product_id": "sonny-angel",
-      "country": "KR",
-      "date": "2026-12-22",
+      "product_id": "hello-kitty",
+      "country": "IT",
+      "date": "2027-01-02",
+      "rank": 3,
+      "trends_score": 35,
+      "ebay_count": 4164,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": 80.42,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 1965,
+      "score": 38.3,
+      "history": [
+        35,
+        32,
+        33,
+        35,
+        35
+      ],
+      "history_dates": [
+        "2026-12-26",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-31",
+        "2027-01-02"
+      ],
+      "factor_text": ""
+    },
+    {
+      "product_id": "chiikawa",
+      "country": "JP",
+      "date": "2027-01-02",
+      "rank": 1,
       "trends_score": 80,
-      "ebay_count": 3002,
-      "ebay_median_price": 18.12,
-      "score": 85.6,
+      "ebay_count": null,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": 59877,
+      "ebay_median_price": null,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 436,
+      "score": 67.2,
+      "history": [
+        34,
+        34,
+        31,
+        32,
+        64,
+        35,
+        70,
+        80
+      ],
+      "history_dates": [
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-01",
+        "2027-01-02"
+      ],
       "factor_text": ""
     },
     {
       "product_id": "tamagotchi",
-      "country": "KR",
-      "date": "2026-12-22",
-      "trends_score": 63,
-      "ebay_count": 819,
-      "ebay_median_price": 65.39,
-      "score": 54.5,
-      "factor_text": ""
-    },
-    {
-      "product_id": "crayon-shinchan",
-      "country": "KR",
-      "date": "2026-12-22",
-      "trends_score": 63,
-      "ebay_count": 819,
-      "ebay_median_price": 78.06,
-      "score": 54.5,
-      "factor_text": ""
-    },
-    {
-      "product_id": "pompompurin",
-      "country": "KR",
-      "date": "2026-12-22",
-      "trends_score": 99,
-      "ebay_count": 2318,
-      "ebay_median_price": 51.82,
-      "score": 97.0,
-      "factor_text": ""
-    },
-    {
-      "product_id": "hello-kitty",
-      "country": "KR",
-      "date": "2026-12-22",
-      "trends_score": 79,
-      "ebay_count": 1556,
-      "ebay_median_price": 36.18,
-      "score": 74.2,
-      "factor_text": ""
-    },
-    {
-      "product_id": "gunpla",
-      "country": "KR",
-      "date": "2026-12-22",
-      "trends_score": 52,
-      "ebay_count": 1026,
-      "ebay_median_price": 54.0,
-      "score": 48.8,
-      "factor_text": ""
-    },
-    {
-      "product_id": "pokemon-cards",
-      "country": "KR",
-      "date": "2026-12-22",
-      "trends_score": 94,
-      "ebay_count": 3880,
-      "ebay_median_price": 53.32,
-      "score": 95.7,
-      "factor_text": ""
-    },
-    {
-      "product_id": "chiikawa",
       "country": "JP",
-      "date": "2026-12-22",
-      "trends_score": 100,
-      "ebay_count": 4218,
-      "ebay_median_price": 30.76,
-      "score": 100.0,
-      "factor_text": ""
-    },
-    {
-      "product_id": "mofusand",
-      "country": "JP",
-      "date": "2026-12-22",
-      "trends_score": 67,
-      "ebay_count": 952,
-      "ebay_median_price": 41.91,
-      "score": 58.8,
+      "date": "2027-01-02",
+      "rank": 2,
+      "trends_score": 78,
+      "ebay_count": null,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": 26913,
+      "ebay_median_price": null,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 399,
+      "score": 64.9,
+      "history": [
+        34,
+        79,
+        83,
+        35,
+        78
+      ],
+      "history_dates": [
+        "2026-12-26",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-01",
+        "2027-01-02"
+      ],
       "factor_text": ""
     },
     {
       "product_id": "monchhichi",
       "country": "JP",
-      "date": "2026-12-22",
-      "trends_score": 47,
-      "ebay_count": 983,
-      "ebay_median_price": 64.84,
-      "score": 44.8,
-      "factor_text": ""
-    },
-    {
-      "product_id": "sonny-angel",
-      "country": "JP",
-      "date": "2026-12-22",
-      "trends_score": 79,
-      "ebay_count": 1235,
-      "ebay_median_price": 25.51,
-      "score": 70.6,
-      "factor_text": ""
-    },
-    {
-      "product_id": "tamagotchi",
-      "country": "JP",
-      "date": "2026-12-22",
-      "trends_score": 82,
-      "ebay_count": 1703,
-      "ebay_median_price": 12.18,
-      "score": 78.0,
-      "factor_text": ""
-    },
-    {
-      "product_id": "crayon-shinchan",
-      "country": "JP",
-      "date": "2026-12-22",
+      "date": "2027-01-02",
+      "rank": 3,
       "trends_score": 72,
-      "ebay_count": 1986,
-      "ebay_median_price": 69.06,
-      "score": 73.9,
+      "ebay_count": null,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": 17461,
+      "ebay_median_price": null,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 234,
+      "score": 60.1,
+      "history": [
+        30,
+        32,
+        28,
+        29,
+        73,
+        31,
+        78,
+        72
+      ],
+      "history_dates": [
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-01",
+        "2027-01-02"
+      ],
       "factor_text": ""
     },
     {
-      "product_id": "pompompurin",
-      "country": "JP",
-      "date": "2026-12-22",
-      "trends_score": 100,
-      "ebay_count": 3621,
-      "ebay_median_price": 53.52,
-      "score": 100.0,
+      "product_id": "firefly-wedding",
+      "country": "KR",
+      "date": "2027-01-02",
+      "rank": 1,
+      "trends_score": 35,
+      "ebay_count": null,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": null,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 2054,
+      "score": 20.3,
+      "history": [
+        35,
+        35,
+        35,
+        35,
+        35
+      ],
+      "history_dates": [
+        "2026-12-26",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2027-01-02"
+      ],
       "factor_text": ""
     },
     {
       "product_id": "hello-kitty",
-      "country": "JP",
-      "date": "2026-12-22",
-      "trends_score": 79,
-      "ebay_count": 3208,
-      "ebay_median_price": 23.49,
-      "score": 84.9,
+      "country": "KR",
+      "date": "2027-01-02",
+      "rank": 2,
+      "trends_score": 35,
+      "ebay_count": null,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": null,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 1965,
+      "score": 20.2,
+      "history": [
+        35,
+        32,
+        33,
+        35,
+        35
+      ],
+      "history_dates": [
+        "2026-12-26",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-31",
+        "2027-01-02"
+      ],
       "factor_text": ""
     },
     {
-      "product_id": "gunpla",
-      "country": "JP",
-      "date": "2026-12-22",
-      "trends_score": 63,
-      "ebay_count": 1323,
-      "ebay_median_price": 67.34,
-      "score": 60.1,
+      "product_id": "chiikawa",
+      "country": "KR",
+      "date": "2027-01-02",
+      "rank": 3,
+      "trends_score": 34,
+      "ebay_count": null,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": null,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 1756,
+      "score": 19.9,
+      "history": [
+        34,
+        34,
+        31,
+        32,
+        32,
+        33,
+        35,
+        34
+      ],
+      "history_dates": [
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-01",
+        "2027-01-02"
+      ],
+      "factor_text": ""
+    },
+    {
+      "product_id": "one-piece",
+      "country": "MX",
+      "date": "2027-01-02",
+      "rank": 1,
+      "trends_score": 84,
+      "ebay_count": null,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": null,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 630,
+      "score": 49.0,
+      "history": [
+        82,
+        88,
+        84
+      ],
+      "history_dates": [
+        "2026-12-30",
+        "2027-01-01",
+        "2027-01-02"
+      ],
+      "factor_text": ""
+    },
+    {
+      "product_id": "firefly-wedding",
+      "country": "MX",
+      "date": "2027-01-02",
+      "rank": 2,
+      "trends_score": 35,
+      "ebay_count": null,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": null,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 2054,
+      "score": 20.3,
+      "history": [
+        35,
+        35,
+        14,
+        35,
+        35
+      ],
+      "history_dates": [
+        "2026-12-26",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2027-01-02"
+      ],
+      "factor_text": ""
+    },
+    {
+      "product_id": "hello-kitty",
+      "country": "MX",
+      "date": "2027-01-02",
+      "rank": 3,
+      "trends_score": 35,
+      "ebay_count": null,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": null,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 1965,
+      "score": 20.2,
+      "history": [
+        67,
+        32,
+        35,
+        74,
+        69,
+        35
+      ],
+      "history_dates": [
+        "2026-12-26",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-31",
+        "2027-01-01",
+        "2027-01-02"
+      ],
+      "factor_text": ""
+    },
+    {
+      "product_id": "chiikawa",
+      "country": "NL",
+      "date": "2027-01-02",
+      "rank": 1,
+      "trends_score": 34,
+      "ebay_count": 14590,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": 79.2,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 1756,
+      "score": 40.0,
+      "history": [
+        34,
+        34,
+        31,
+        32,
+        32,
+        33,
+        35,
+        34
+      ],
+      "history_dates": [
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-01",
+        "2027-01-02"
+      ],
+      "factor_text": ""
+    },
+    {
+      "product_id": "hello-kitty",
+      "country": "NL",
+      "date": "2027-01-02",
+      "rank": 2,
+      "trends_score": 35,
+      "ebay_count": 5495,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": 83.21,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 1965,
+      "score": 38.2,
+      "history": [
+        35,
+        32,
+        33,
+        35,
+        35
+      ],
+      "history_dates": [
+        "2026-12-26",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-31",
+        "2027-01-02"
+      ],
+      "factor_text": ""
+    },
+    {
+      "product_id": "monchhichi",
+      "country": "NL",
+      "date": "2027-01-02",
+      "rank": 3,
+      "trends_score": 30,
+      "ebay_count": 5526,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": 72.25,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 674,
+      "score": 35.4,
+      "history": [
+        30,
+        32,
+        28,
+        29,
+        29,
+        29,
+        31,
+        30
+      ],
+      "history_dates": [
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-01",
+        "2027-01-02"
+      ],
+      "factor_text": ""
+    },
+    {
+      "product_id": "one-piece",
+      "country": "PH",
+      "date": "2027-01-02",
+      "rank": 1,
+      "trends_score": 100,
+      "ebay_count": null,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": null,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 3673,
+      "score": 58.0,
+      "history": [
+        100,
+        100
+      ],
+      "history_dates": [
+        "2026-12-31",
+        "2027-01-02"
+      ],
+      "factor_text": ""
+    },
+    {
+      "product_id": "firefly-wedding",
+      "country": "PH",
+      "date": "2027-01-02",
+      "rank": 2,
+      "trends_score": 93,
+      "ebay_count": null,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": null,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 2054,
+      "score": 53.9,
+      "history": [
+        100,
+        100,
+        95,
+        93
+      ],
+      "history_dates": [
+        "2026-12-26",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-02"
+      ],
+      "factor_text": ""
+    },
+    {
+      "product_id": "hello-kitty",
+      "country": "PH",
+      "date": "2027-01-02",
+      "rank": 3,
+      "trends_score": 92,
+      "ebay_count": null,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": null,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 1965,
+      "score": 53.6,
+      "history": [
+        100,
+        100,
+        95,
+        94,
+        100,
+        92
+      ],
+      "history_dates": [
+        "2026-12-26",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-01",
+        "2027-01-02"
+      ],
+      "factor_text": ""
+    },
+    {
+      "product_id": "one-piece",
+      "country": "PL",
+      "date": "2027-01-02",
+      "rank": 1,
+      "trends_score": 49,
+      "ebay_count": 92274,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": 358.33,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 41,
+      "score": 52.4,
+      "history": [
+        52,
+        54,
+        49
+      ],
+      "history_dates": [
+        "2026-12-30",
+        "2027-01-01",
+        "2027-01-02"
+      ],
+      "factor_text": ""
+    },
+    {
+      "product_id": "chiikawa",
+      "country": "PL",
+      "date": "2027-01-02",
+      "rank": 2,
+      "trends_score": 34,
+      "ebay_count": 14287,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": 354.71,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 1756,
+      "score": 40.0,
+      "history": [
+        34,
+        46,
+        31,
+        32,
+        32,
+        33,
+        35,
+        34
+      ],
+      "history_dates": [
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-01",
+        "2027-01-02"
+      ],
+      "factor_text": ""
+    },
+    {
+      "product_id": "hello-kitty",
+      "country": "PL",
+      "date": "2027-01-02",
+      "rank": 3,
+      "trends_score": 35,
+      "ebay_count": 5424,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": 357.65,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 1965,
+      "score": 38.2,
+      "history": [
+        35,
+        41,
+        33,
+        35,
+        35
+      ],
+      "history_dates": [
+        "2026-12-26",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-31",
+        "2027-01-02"
+      ],
+      "factor_text": ""
+    },
+    {
+      "product_id": "one-piece",
+      "country": "SG",
+      "date": "2027-01-02",
+      "rank": 1,
+      "trends_score": 100,
+      "ebay_count": 76228,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": 27.69,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 3673,
+      "score": 82.0,
+      "history": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "history_dates": [
+        "2026-12-27",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-02"
+      ],
+      "factor_text": ""
+    },
+    {
+      "product_id": "chiikawa",
+      "country": "SG",
+      "date": "2027-01-02",
+      "rank": 2,
+      "trends_score": 91,
+      "ebay_count": 10460,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": 55.41,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 1756,
+      "score": 72.5,
+      "history": [
+        97,
+        90,
+        90,
+        90,
+        88,
+        88,
+        96,
+        91
+      ],
+      "history_dates": [
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-01",
+        "2027-01-02"
+      ],
+      "factor_text": ""
+    },
+    {
+      "product_id": "hello-kitty",
+      "country": "SG",
+      "date": "2027-01-02",
+      "rank": 3,
+      "trends_score": 92,
+      "ebay_count": 6926,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": 91.64,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 1965,
+      "score": 72.5,
+      "history": [
+        100,
+        93,
+        94,
+        92,
+        94,
+        100,
+        92
+      ],
+      "history_dates": [
+        "2026-12-26",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-01",
+        "2027-01-02"
+      ],
+      "factor_text": ""
+    },
+    {
+      "product_id": "firefly-wedding",
+      "country": "TH",
+      "date": "2027-01-02",
+      "rank": 1,
+      "trends_score": 35,
+      "ebay_count": null,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": null,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 2054,
+      "score": 20.3,
+      "history": [
+        35,
+        35,
+        35,
+        35,
+        35
+      ],
+      "history_dates": [
+        "2026-12-26",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2027-01-02"
+      ],
+      "factor_text": ""
+    },
+    {
+      "product_id": "chiikawa",
+      "country": "TH",
+      "date": "2027-01-02",
+      "rank": 2,
+      "trends_score": 34,
+      "ebay_count": null,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": null,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 1756,
+      "score": 19.9,
+      "history": [
+        34,
+        34,
+        31,
+        32,
+        32,
+        33,
+        35,
+        34
+      ],
+      "history_dates": [
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-01",
+        "2027-01-02"
+      ],
+      "factor_text": ""
+    },
+    {
+      "product_id": "tamagotchi",
+      "country": "TH",
+      "date": "2027-01-02",
+      "rank": 3,
+      "trends_score": 33,
+      "ebay_count": null,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": null,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 1416,
+      "score": 19.3,
+      "history": [
+        34,
+        32,
+        34,
+        35,
+        33
+      ],
+      "history_dates": [
+        "2026-12-26",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-01",
+        "2027-01-02"
+      ],
+      "factor_text": ""
+    },
+    {
+      "product_id": "firefly-wedding",
+      "country": "TW",
+      "date": "2027-01-02",
+      "rank": 1,
+      "trends_score": 35,
+      "ebay_count": null,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": null,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 2054,
+      "score": 20.3,
+      "history": [
+        35,
+        35,
+        35,
+        35,
+        35
+      ],
+      "history_dates": [
+        "2026-12-26",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2027-01-02"
+      ],
+      "factor_text": ""
+    },
+    {
+      "product_id": "hello-kitty",
+      "country": "TW",
+      "date": "2027-01-02",
+      "rank": 2,
+      "trends_score": 35,
+      "ebay_count": null,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": null,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 1965,
+      "score": 20.2,
+      "history": [
+        35,
+        32,
+        33,
+        35,
+        35
+      ],
+      "history_dates": [
+        "2026-12-26",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-31",
+        "2027-01-02"
+      ],
+      "factor_text": ""
+    },
+    {
+      "product_id": "chiikawa",
+      "country": "TW",
+      "date": "2027-01-02",
+      "rank": 3,
+      "trends_score": 34,
+      "ebay_count": null,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": null,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 12,
+      "score": 19.5,
+      "history": [
+        34,
+        52,
+        31,
+        32,
+        32,
+        54,
+        35,
+        34
+      ],
+      "history_dates": [
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-01",
+        "2027-01-02"
+      ],
+      "factor_text": ""
+    },
+    {
+      "product_id": "one-piece",
+      "country": "US",
+      "date": "2027-01-02",
+      "rank": 1,
+      "trends_score": 100,
+      "ebay_count": 110595,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": 28.61,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 3673,
+      "score": 82.0,
+      "history": [
+        100
+      ],
+      "history_dates": [
+        "2027-01-02"
+      ],
+      "factor_text": ""
+    },
+    {
+      "product_id": "chiikawa",
+      "country": "US",
+      "date": "2027-01-02",
+      "rank": 2,
+      "trends_score": 91,
+      "ebay_count": 17659,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": 39.01,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 1756,
+      "score": 73.0,
+      "history": [
+        97,
+        100,
+        100,
+        100,
+        100,
+        94,
+        100,
+        91
+      ],
+      "history_dates": [
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-01",
+        "2027-01-02"
+      ],
       "factor_text": ""
     },
     {
       "product_id": "pokemon-cards",
-      "country": "JP",
-      "date": "2026-12-22",
-      "trends_score": 100,
-      "ebay_count": 1834,
-      "ebay_median_price": 67.67,
-      "score": 92.4,
+      "country": "US",
+      "date": "2027-01-02",
+      "rank": 3,
+      "trends_score": 84,
+      "ebay_count": 39765,
+      "etsy_count": null,
+      "rakuten_count": null,
+      "yahoo_count": null,
+      "ebay_median_price": 66.74,
+      "review_growth": null,
+      "favorite_count": null,
+      "wiki_views": 985,
+      "score": 70.6,
+      "history": [
+        94,
+        84
+      ],
+      "history_dates": [
+        "2026-12-26",
+        "2027-01-02"
+      ],
       "factor_text": ""
     }
   ],
-  "factors": [
-    {
-      "product_id": "chiikawa",
-      "country": null,
-      "event_date": "2026-12",
-      "title": "ちいかわの要因候補",
-      "description": "映画・放送・店舗展開・SNS発火のどれが効いたか、出典を確認して承認する想定のサンプルです。",
-      "source_url": "",
-      "status": "candidate"
-    },
-    {
-      "product_id": "mofusand",
-      "country": null,
-      "event_date": "2026-12",
-      "title": "mofusandの要因候補",
-      "description": "映画・放送・店舗展開・SNS発火のどれが効いたか、出典を確認して承認する想定のサンプルです。",
-      "source_url": "",
-      "status": "candidate"
-    },
-    {
-      "product_id": "monchhichi",
-      "country": null,
-      "event_date": "2026-12",
-      "title": "モンチッチの要因候補",
-      "description": "映画・放送・店舗展開・SNS発火のどれが効いたか、出典を確認して承認する想定のサンプルです。",
-      "source_url": "",
-      "status": "candidate"
-    },
-    {
-      "product_id": "sonny-angel",
-      "country": null,
-      "event_date": "2026-12",
-      "title": "Sonny Angelの要因候補",
-      "description": "映画・放送・店舗展開・SNS発火のどれが効いたか、出典を確認して承認する想定のサンプルです。",
-      "source_url": "",
-      "status": "candidate"
-    },
-    {
-      "product_id": "tamagotchi",
-      "country": null,
-      "event_date": "2026-12",
-      "title": "たまごっちの要因候補",
-      "description": "映画・放送・店舗展開・SNS発火のどれが効いたか、出典を確認して承認する想定のサンプルです。",
-      "source_url": "",
-      "status": "candidate"
-    },
-    {
-      "product_id": "crayon-shinchan",
-      "country": null,
-      "event_date": "2026-12",
-      "title": "クレヨンしんちゃんの要因候補",
-      "description": "映画・放送・店舗展開・SNS発火のどれが効いたか、出典を確認して承認する想定のサンプルです。",
-      "source_url": "",
-      "status": "candidate"
-    }
-  ],
-  "anilist": {},
+  "factors": [],
   "candidates": [
     {
-      "product_id": "pompompurin",
-      "name_ja": "ポムポムプリン",
-      "name_en": "Pompompurin",
-      "country": "US",
-      "source": "Google Trends",
-      "signal": "総合スコア 95.0 / 検索関心 93",
-      "status": "candidate"
-    },
-    {
-      "product_id": "hello-kitty",
-      "name_ja": "ハローキティ",
-      "name_en": "Hello Kitty",
-      "country": "US",
+      "product_id": null,
+      "name_ja": "ブラッククローバー",
+      "name_en": "Black Clover",
+      "country": null,
+      "status": "accepted",
       "source": "AniList Trending",
-      "signal": "総合スコア 88.5 / 検索関心 84",
-      "status": "candidate"
+      "signal": ""
     },
     {
-      "product_id": "chiikawa",
-      "name_ja": "ちいかわ",
-      "name_en": "Chiikawa",
-      "country": "US",
-      "source": "Gemini候補",
-      "signal": "総合スコア 78.5 / 検索関心 85",
-      "status": "candidate"
-    },
-    {
-      "product_id": "sonny-angel",
-      "name_ja": "Sonny Angel",
-      "name_en": "Sonny Angel",
-      "country": "US",
-      "source": "eBay検索",
-      "signal": "総合スコア 74.2 / 検索関心 68",
-      "status": "candidate"
-    },
-    {
-      "product_id": "crayon-shinchan",
-      "name_ja": "クレヨンしんちゃん",
-      "name_en": "Crayon Shin-chan",
-      "country": "US",
-      "source": "Google Trends",
-      "signal": "総合スコア 70.7 / 検索関心 67",
-      "status": "candidate"
-    },
-    {
-      "product_id": "mofusand",
-      "name_ja": "mofusand",
-      "name_en": "mofusand",
-      "country": "US",
+      "product_id": null,
+      "name_ja": "ブラッククローバー 第2期",
+      "name_en": "Black Clover Season 2",
+      "country": null,
+      "status": "accepted",
       "source": "AniList Trending",
-      "signal": "総合スコア 66.7 / 検索関心 63",
-      "status": "candidate"
+      "signal": ""
     },
     {
-      "product_id": "pokemon-cards",
-      "name_ja": "ポケモンカード",
-      "name_en": "Pokemon Cards",
-      "country": "US",
-      "source": "Gemini候補",
-      "signal": "総合スコア 61.9 / 検索関心 71",
-      "status": "candidate"
-    },
-    {
-      "product_id": "tamagotchi",
-      "name_ja": "たまごっち",
-      "name_en": "Tamagotchi",
-      "country": "US",
-      "source": "eBay検索",
-      "signal": "総合スコア 42.3 / 検索関心 49",
-      "status": "candidate"
-    },
-    {
-      "product_id": "pompompurin",
-      "name_ja": "ポムポムプリン",
-      "name_en": "Pompompurin",
-      "country": "GB",
+      "product_id": null,
+      "name_ja": "BLEACH",
+      "name_en": "Bleach",
+      "country": null,
+      "status": "accepted",
       "source": "AniList Trending",
-      "signal": "総合スコア 97.1 / 検索関心 96",
-      "status": "candidate"
+      "signal": ""
     },
     {
-      "product_id": "crayon-shinchan",
-      "name_ja": "クレヨンしんちゃん",
-      "name_en": "Crayon Shin-chan",
-      "country": "GB",
-      "source": "Gemini候補",
-      "signal": "総合スコア 94.2 / 検索関心 92",
-      "status": "candidate"
-    },
-    {
-      "product_id": "sonny-angel",
-      "name_ja": "Sonny Angel",
-      "name_en": "Sonny Angel",
-      "country": "GB",
-      "source": "eBay検索",
-      "signal": "総合スコア 92.1 / 検索関心 89",
-      "status": "candidate"
-    },
-    {
-      "product_id": "hello-kitty",
-      "name_ja": "ハローキティ",
-      "name_en": "Hello Kitty",
-      "country": "GB",
-      "source": "Google Trends",
-      "signal": "総合スコア 88.0 / 検索関心 93",
-      "status": "candidate"
-    },
-    {
-      "product_id": "mofusand",
-      "name_ja": "mofusand",
-      "name_en": "mofusand",
-      "country": "GB",
+      "product_id": null,
+      "name_ja": "アオのハコ Season２",
+      "name_en": "Blue Box Season 2",
+      "country": null,
+      "status": "accepted",
       "source": "AniList Trending",
-      "signal": "総合スコア 83.4 / 検索関心 77",
-      "status": "candidate"
+      "signal": ""
     },
     {
-      "product_id": "gunpla",
-      "name_ja": "ガンプラ",
-      "name_en": "Gunpla",
-      "country": "GB",
-      "source": "Gemini候補",
-      "signal": "総合スコア 76.4 / 検索関心 71",
-      "status": "candidate"
-    },
-    {
-      "product_id": "pokemon-cards",
-      "name_ja": "ポケモンカード",
-      "name_en": "Pokemon Cards",
-      "country": "GB",
-      "source": "eBay検索",
-      "signal": "総合スコア 70.5 / 検索関心 71",
-      "status": "candidate"
-    },
-    {
-      "product_id": "chiikawa",
-      "name_ja": "ちいかわ",
-      "name_en": "Chiikawa",
-      "country": "GB",
-      "source": "Google Trends",
-      "signal": "総合スコア 69.0 / 検索関心 68",
-      "status": "candidate"
-    },
-    {
-      "product_id": "pokemon-cards",
-      "name_ja": "ポケモンカード",
-      "name_en": "Pokemon Cards",
-      "country": "DE",
+      "product_id": null,
+      "name_ja": "デモンズ・クレスト",
+      "name_en": "Devils' Crest",
+      "country": null,
+      "status": "accepted",
       "source": "AniList Trending",
-      "signal": "総合スコア 100.0 / 検索関心 100",
-      "status": "candidate"
+      "signal": ""
     },
     {
-      "product_id": "crayon-shinchan",
-      "name_ja": "クレヨンしんちゃん",
-      "name_en": "Crayon Shin-chan",
-      "country": "DE",
-      "source": "Gemini候補",
-      "signal": "総合スコア 89.5 / 検索関心 92",
-      "status": "candidate"
+      "product_id": null,
+      "name_ja": "生徒会にも穴はある！",
+      "name_en": "Even the Student Council Has Its Holes!",
+      "country": null,
+      "status": "accepted",
+      "source": "AniList Trending, Kitsu",
+      "signal": ""
     },
     {
-      "product_id": "hello-kitty",
-      "name_ja": "ハローキティ",
-      "name_en": "Hello Kitty",
-      "country": "DE",
-      "source": "eBay検索",
-      "signal": "総合スコア 84.9 / 検索関心 79",
-      "status": "candidate"
-    },
-    {
-      "product_id": "sonny-angel",
-      "name_ja": "Sonny Angel",
-      "name_en": "Sonny Angel",
-      "country": "DE",
-      "source": "Google Trends",
-      "signal": "総合スコア 82.7 / 検索関心 76",
-      "status": "candidate"
-    },
-    {
-      "product_id": "gunpla",
-      "name_ja": "ガンプラ",
-      "name_en": "Gunpla",
-      "country": "DE",
+      "product_id": "firefly-wedding",
+      "name_ja": "ホタルの嫁入り",
+      "name_en": "Firefly Wedding",
+      "country": null,
+      "status": "accepted",
       "source": "AniList Trending",
-      "signal": "総合スコア 76.8 / 検索関心 69",
-      "status": "candidate"
+      "signal": ""
     },
     {
-      "product_id": "pompompurin",
-      "name_ja": "ポムポムプリン",
-      "name_en": "Pompompurin",
-      "country": "DE",
-      "source": "Gemini候補",
-      "signal": "総合スコア 75.6 / 検索関心 76",
-      "status": "candidate"
-    },
-    {
-      "product_id": "chiikawa",
-      "name_ja": "ちいかわ",
-      "name_en": "Chiikawa",
-      "country": "DE",
-      "source": "eBay検索",
-      "signal": "総合スコア 61.5 / 検索関心 70",
-      "status": "candidate"
-    },
-    {
-      "product_id": "mofusand",
-      "name_ja": "mofusand",
-      "name_en": "mofusand",
-      "country": "DE",
-      "source": "Google Trends",
-      "signal": "総合スコア 57.9 / 検索関心 66",
-      "status": "candidate"
-    },
-    {
-      "product_id": "pompompurin",
-      "name_ja": "ポムポムプリン",
-      "name_en": "Pompompurin",
-      "country": "KR",
+      "product_id": null,
+      "name_ja": "フールナイト",
+      "name_en": "Fool Night",
+      "country": null,
+      "status": "accepted",
       "source": "AniList Trending",
-      "signal": "総合スコア 97.0 / 検索関心 99",
-      "status": "candidate"
+      "signal": ""
     },
     {
-      "product_id": "pokemon-cards",
-      "name_ja": "ポケモンカード",
-      "name_en": "Pokemon Cards",
-      "country": "KR",
-      "source": "Gemini候補",
-      "signal": "総合スコア 95.7 / 検索関心 94",
-      "status": "candidate"
-    },
-    {
-      "product_id": "sonny-angel",
-      "name_ja": "Sonny Angel",
-      "name_en": "Sonny Angel",
-      "country": "KR",
-      "source": "eBay検索",
-      "signal": "総合スコア 85.6 / 検索関心 80",
-      "status": "candidate"
-    },
-    {
-      "product_id": "chiikawa",
-      "name_ja": "ちいかわ",
-      "name_en": "Chiikawa",
-      "country": "KR",
-      "source": "Google Trends",
-      "signal": "総合スコア 81.2 / 検索関心 78",
-      "status": "candidate"
-    },
-    {
-      "product_id": "hello-kitty",
-      "name_ja": "ハローキティ",
-      "name_en": "Hello Kitty",
-      "country": "KR",
+      "product_id": null,
+      "name_ja": "〈物語〉シリーズ オフ&モンスターシーズン 業物語 かれんオウガ",
+      "name_en": "MONOGATARI Series: OFF & MONSTER Season - WAZAMONOGATARI Karen Ogre",
+      "country": null,
+      "status": "accepted",
       "source": "AniList Trending",
-      "signal": "総合スコア 74.2 / 検索関心 79",
-      "status": "candidate"
+      "signal": ""
     },
     {
-      "product_id": "monchhichi",
-      "name_ja": "モンチッチ",
-      "name_en": "Monchhichi",
-      "country": "KR",
-      "source": "Gemini候補",
-      "signal": "総合スコア 66.6 / 検索関心 61",
-      "status": "candidate"
+      "product_id": "one-piece",
+      "name_ja": "ONE PIECE",
+      "name_en": "ONE PIECE",
+      "country": null,
+      "status": "accepted",
+      "source": "AniList Trending, Kitsu",
+      "signal": ""
     },
     {
-      "product_id": "tamagotchi",
-      "name_ja": "たまごっち",
-      "name_en": "Tamagotchi",
-      "country": "KR",
-      "source": "eBay検索",
-      "signal": "総合スコア 54.5 / 検索関心 63",
-      "status": "candidate"
+      "product_id": null,
+      "name_ja": "ワンパンマン",
+      "name_en": "One Punch Man",
+      "country": null,
+      "status": "accepted",
+      "source": "Kitsu, MangaDex",
+      "signal": ""
     },
     {
-      "product_id": "crayon-shinchan",
-      "name_ja": "クレヨンしんちゃん",
-      "name_en": "Crayon Shin-chan",
-      "country": "KR",
-      "source": "Google Trends",
-      "signal": "総合スコア 54.5 / 検索関心 63",
-      "status": "candidate"
+      "product_id": null,
+      "name_ja": "テムパル～アイテムの力～",
+      "name_en": "Overgeared",
+      "country": null,
+      "status": "accepted",
+      "source": "AniList Trending, Kitsu",
+      "signal": ""
     },
     {
-      "product_id": "chiikawa",
-      "name_ja": "ちいかわ",
-      "name_en": "Chiikawa",
-      "country": "JP",
+      "product_id": null,
+      "name_ja": "目覚めたら最強装備と宇宙船持ちだったので、一戸建て目指して傭兵として自由に生きたい",
+      "name_en": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!",
+      "country": null,
+      "status": "accepted",
       "source": "AniList Trending",
-      "signal": "総合スコア 100.0 / 検索関心 100",
-      "status": "candidate"
+      "signal": ""
     },
     {
-      "product_id": "pompompurin",
-      "name_ja": "ポムポムプリン",
-      "name_en": "Pompompurin",
-      "country": "JP",
-      "source": "Gemini候補",
-      "signal": "総合スコア 100.0 / 検索関心 100",
-      "status": "candidate"
-    },
-    {
-      "product_id": "pokemon-cards",
-      "name_ja": "ポケモンカード",
-      "name_en": "Pokemon Cards",
-      "country": "JP",
-      "source": "eBay検索",
-      "signal": "総合スコア 92.4 / 検索関心 100",
-      "status": "candidate"
-    },
-    {
-      "product_id": "hello-kitty",
-      "name_ja": "ハローキティ",
-      "name_en": "Hello Kitty",
-      "country": "JP",
-      "source": "Google Trends",
-      "signal": "総合スコア 84.9 / 検索関心 79",
-      "status": "candidate"
-    },
-    {
-      "product_id": "tamagotchi",
-      "name_ja": "たまごっち",
-      "name_en": "Tamagotchi",
-      "country": "JP",
+      "product_id": null,
+      "name_ja": "スピリットサークル",
+      "name_en": "Spirit Circle",
+      "country": null,
+      "status": "accepted",
       "source": "AniList Trending",
-      "signal": "総合スコア 78.0 / 検索関心 82",
-      "status": "candidate"
+      "signal": ""
     },
     {
-      "product_id": "crayon-shinchan",
-      "name_ja": "クレヨンしんちゃん",
-      "name_en": "Crayon Shin-chan",
-      "country": "JP",
-      "source": "Gemini候補",
-      "signal": "総合スコア 73.9 / 検索関心 72",
-      "status": "candidate"
+      "product_id": null,
+      "name_ja": "薬屋のひとりごと 第3期",
+      "name_en": "The Apothecary Diaries Season 3",
+      "country": null,
+      "status": "accepted",
+      "source": "AniList Trending",
+      "signal": ""
     },
     {
-      "product_id": "sonny-angel",
-      "name_ja": "Sonny Angel",
-      "name_en": "Sonny Angel",
-      "country": "JP",
-      "source": "eBay検索",
-      "signal": "総合スコア 70.6 / 検索関心 79",
-      "status": "candidate"
+      "product_id": "the-exiled-heavy-knight-knows-how-to-game-the-system",
+      "name_ja": "追放された転生重騎士はゲーム知識で無双する",
+      "name_en": "The Exiled Heavy Knight Knows How to Game the System",
+      "country": null,
+      "status": "accepted",
+      "source": "AniList Trending",
+      "signal": ""
     },
     {
-      "product_id": "gunpla",
-      "name_ja": "ガンプラ",
-      "name_en": "Gunpla",
-      "country": "JP",
-      "source": "Google Trends",
-      "signal": "総合スコア 60.1 / 検索関心 63",
-      "status": "candidate"
+      "product_id": null,
+      "name_ja": "おデブ悪女に転生したら、なぜかラスボス王子様に執着されています",
+      "name_en": "The Final-Boss Prince is Somehow Obsessed with the Chubby Villainess: Reincarnated Me",
+      "country": null,
+      "status": "accepted",
+      "source": "AniList Trending",
+      "signal": ""
+    },
+    {
+      "product_id": null,
+      "name_ja": "すだちの魔王城",
+      "name_en": "The Fledgling Demon Lord's Starter Shop",
+      "country": null,
+      "status": "accepted",
+      "source": "AniList Trending",
+      "signal": ""
+    },
+    {
+      "product_id": null,
+      "name_ja": "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。　～俺は武器だけじゃなく、あらゆるものに『強化ポイント』を付与できるし、俺の意思でいつでも効果を解除できるけど、残った人たち大丈夫？～",
+      "name_en": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
+      "country": null,
+      "status": "accepted",
+      "source": "AniList Trending",
+      "signal": ""
+    },
+    {
+      "product_id": "the-ramparts-of-ice-season-2",
+      "name_ja": "氷の城壁 第2期",
+      "name_en": "The Ramparts of Ice Season 2",
+      "country": null,
+      "status": "accepted",
+      "source": "AniList Trending",
+      "signal": ""
+    },
+    {
+      "product_id": null,
+      "name_ja": "魔術を極めて旅に出た転生エルフ、持て余した寿命で生ける伝説となる",
+      "name_en": "The Reincarnated Elf Left on a Journey to Master His Magic and With His Extra Lifespan Became a Living Legend",
+      "country": null,
+      "status": "accepted",
+      "source": "AniList Trending",
+      "signal": ""
+    },
+    {
+      "product_id": null,
+      "name_ja": "ゾンビのあふれた世界で俺だけが襲われない",
+      "name_en": "Zombie no Afureta Sekai de Ore dake ga Osowarenai",
+      "country": null,
+      "status": "accepted",
+      "source": "AniList Trending",
+      "signal": ""
     }
-  ]
+  ],
+  "anilist": {}
 }
